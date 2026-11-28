@@ -1,0 +1,10 @@
+name = "N2Classification"
+version = "1.0.0"
+defaultTargets = ["N2Classification"]
+
+[[lean_lib]]
+name = "N2Classification"
+
+[[lean_lib]]
+name = "Targets"
+globs = ["Targets.+"]

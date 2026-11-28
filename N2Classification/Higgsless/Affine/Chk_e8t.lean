@@ -1,0 +1,9 @@
+import N2Classification.Higgsless.Affine.Chk_e8t_0
+import N2Classification.Higgsless.Affine.Chk_e8t_1
+import N2Classification.Higgsless.Affine.Chk_e8t_2
+import N2Classification.Higgsless.Affine.Chk_e8t_3
+import N2Classification.Higgsless.Affine.Chk_e8t_4
+import N2Classification.Higgsless.Affine.Chk_e8t_5
+import N2Classification.Higgsless.Affine.Chk_e8t_6
+import N2Classification.Higgsless.Affine.Chk_e8t_7
+import N2Classification.Higgsless.Affine.Chk_e8t_8

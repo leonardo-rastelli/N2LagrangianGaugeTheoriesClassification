@@ -1,0 +1,1263 @@
+{
+ "cycles": {
+  "2": [
+   [
+    "SU(2)(F|F)"
+   ]
+  ],
+  "3": [
+   [
+    "SU(3)(F|F)"
+   ]
+  ],
+  "4": [
+   [
+    "SU(4)(F|F)",
+    "SU(4)(F|L2)",
+    "SU(4)(L2|F)",
+    "SU(4)(L2|L2)",
+    "USp(4)(F|F)"
+   ]
+  ],
+  "5": [
+   [
+    "SU(5)(F|F)"
+   ]
+  ],
+  "6": [
+   [
+    "SU(6)(F|F)"
+   ],
+   [
+    "SO(8)(V|V)",
+    "USp(6)(F|F)"
+   ]
+  ],
+  "7": [
+   [
+    "SU(7)(F|F)"
+   ]
+  ],
+  "8": [
+   [
+    "SU(8)(F|F)"
+   ],
+   [
+    "SO(10)(V|V)",
+    "USp(8)(F|F)"
+   ]
+  ],
+  "9": [
+   [
+    "SU(9)(F|F)"
+   ]
+  ],
+  "10": [
+   [
+    "SU(10)(F|F)"
+   ],
+   [
+    "SO(12)(V|V)",
+    "USp(10)(F|F)"
+   ]
+  ],
+  "11": [
+   [
+    "SU(11)(F|F)"
+   ]
+  ],
+  "12": [
+   [
+    "SU(12)(F|F)"
+   ],
+   [
+    "SO(14)(V|V)",
+    "USp(12)(F|F)"
+   ]
+  ],
+  "13": [
+   [
+    "SU(13)(F|F)"
+   ]
+  ],
+  "14": [
+   [
+    "SU(14)(F|F)"
+   ],
+   [
+    "SO(16)(V|V)",
+    "USp(14)(F|F)"
+   ]
+  ],
+  "15": [
+   [
+    "SU(15)(F|F)"
+   ]
+  ],
+  "16": [
+   [
+    "SU(16)(F|F)"
+   ],
+   [
+    "SO(18)(V|V)",
+    "USp(16)(F|F)"
+   ]
+  ],
+  "17": [
+   [
+    "SU(17)(F|F)"
+   ]
+  ],
+  "18": [
+   [
+    "SU(18)(F|F)"
+   ],
+   [
+    "SO(20)(V|V)",
+    "USp(18)(F|F)"
+   ]
+  ],
+  "19": [
+   [
+    "SU(19)(F|F)"
+   ]
+  ],
+  "20": [
+   [
+    "SU(20)(F|F)"
+   ],
+   [
+    "SO(22)(V|V)",
+    "USp(20)(F|F)"
+   ]
+  ],
+  "21": [
+   [
+    "SU(21)(F|F)"
+   ]
+  ],
+  "22": [
+   [
+    "SU(22)(F|F)"
+   ],
+   [
+    "SO(24)(V|V)",
+    "USp(22)(F|F)"
+   ]
+  ],
+  "23": [
+   [
+    "SU(23)(F|F)"
+   ]
+  ],
+  "24": [
+   [
+    "SU(24)(F|F)"
+   ],
+   [
+    "SO(26)(V|V)",
+    "USp(24)(F|F)"
+   ]
+  ],
+  "25": [
+   [
+    "SU(25)(F|F)"
+   ]
+  ],
+  "26": [
+   [
+    "SU(26)(F|F)"
+   ],
+   [
+    "SO(28)(V|V)",
+    "USp(26)(F|F)"
+   ]
+  ],
+  "27": [
+   [
+    "SU(27)(F|F)"
+   ]
+  ],
+  "28": [
+   [
+    "SU(28)(F|F)"
+   ],
+   [
+    "SO(30)(V|V)",
+    "USp(28)(F|F)"
+   ]
+  ],
+  "29": [
+   [
+    "SU(29)(F|F)"
+   ]
+  ],
+  "30": [
+   [
+    "SU(30)(F|F)"
+   ],
+   [
+    "SO(32)(V|V)",
+    "USp(30)(F|F)"
+   ]
+  ],
+  "31": [
+   [
+    "SU(31)(F|F)"
+   ]
+  ],
+  "32": [
+   [
+    "SU(32)(F|F)"
+   ],
+   [
+    "SO(34)(V|V)",
+    "USp(32)(F|F)"
+   ]
+  ],
+  "33": [
+   [
+    "SU(33)(F|F)"
+   ]
+  ],
+  "34": [
+   [
+    "SU(34)(F|F)"
+   ],
+   [
+    "SO(36)(V|V)",
+    "USp(34)(F|F)"
+   ]
+  ],
+  "35": [
+   [
+    "SU(35)(F|F)"
+   ]
+  ],
+  "36": [
+   [
+    "SU(36)(F|F)"
+   ],
+   [
+    "SO(38)(V|V)",
+    "USp(36)(F|F)"
+   ]
+  ],
+  "37": [
+   [
+    "SU(37)(F|F)"
+   ]
+  ],
+  "38": [
+   [
+    "SU(38)(F|F)"
+   ],
+   [
+    "SO(40)(V|V)",
+    "USp(38)(F|F)"
+   ]
+  ],
+  "39": [
+   [
+    "SU(39)(F|F)"
+   ]
+  ],
+  "40": [
+   [
+    "SU(40)(F|F)"
+   ],
+   [
+    "SO(42)(V|V)",
+    "USp(40)(F|F)"
+   ]
+  ]
+ },
+ "double_edges": [
+  {
+   "a": "SU(2)",
+   "b": "SU(2)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(3)",
+   "b": "SU(3)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(4)",
+   "b": "SU(4)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(4)",
+   "b": "USp(4)",
+   "half_hypers": [
+    [
+     "L2",
+     "F"
+    ],
+    [
+     "L2",
+     "F"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(5)",
+   "b": "SU(5)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(6)",
+   "b": "SU(6)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(7)",
+   "b": "SU(7)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(8)",
+   "b": "SU(8)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(9)",
+   "b": "SU(9)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(10)",
+   "b": "SU(10)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(11)",
+   "b": "SU(11)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(12)",
+   "b": "SU(12)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(13)",
+   "b": "SU(13)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(14)",
+   "b": "SU(14)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(15)",
+   "b": "SU(15)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(16)",
+   "b": "SU(16)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(17)",
+   "b": "SU(17)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(18)",
+   "b": "SU(18)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(19)",
+   "b": "SU(19)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(20)",
+   "b": "SU(20)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(21)",
+   "b": "SU(21)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(22)",
+   "b": "SU(22)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(23)",
+   "b": "SU(23)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(24)",
+   "b": "SU(24)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(25)",
+   "b": "SU(25)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(26)",
+   "b": "SU(26)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(27)",
+   "b": "SU(27)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(28)",
+   "b": "SU(28)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(29)",
+   "b": "SU(29)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(30)",
+   "b": "SU(30)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(31)",
+   "b": "SU(31)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(32)",
+   "b": "SU(32)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(33)",
+   "b": "SU(33)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(34)",
+   "b": "SU(34)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(35)",
+   "b": "SU(35)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(36)",
+   "b": "SU(36)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(37)",
+   "b": "SU(37)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(38)",
+   "b": "SU(38)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(39)",
+   "b": "SU(39)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "SU(40)",
+   "b": "SU(40)",
+   "half_hypers": [],
+   "full_hypers": [
+    [
+     "F",
+     "F"
+    ],
+    [
+     "F",
+     "F"
+    ]
+   ],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(6)",
+   "b": "SO(8)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(8)",
+   "b": "SO(10)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(10)",
+   "b": "SO(12)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(12)",
+   "b": "SO(14)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(14)",
+   "b": "SO(16)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(16)",
+   "b": "SO(18)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(18)",
+   "b": "SO(20)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(20)",
+   "b": "SO(22)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(22)",
+   "b": "SO(24)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(24)",
+   "b": "SO(26)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(26)",
+   "b": "SO(28)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(28)",
+   "b": "SO(30)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(30)",
+   "b": "SO(32)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(32)",
+   "b": "SO(34)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(34)",
+   "b": "SO(36)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(36)",
+   "b": "SO(38)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(38)",
+   "b": "SO(40)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  },
+  {
+   "a": "USp(40)",
+   "b": "SO(42)",
+   "half_hypers": [
+    [
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V"
+    ]
+   ],
+   "full_hypers": [],
+   "residual_a": 0,
+   "residual_b": 0
+  }
+ ]
+}

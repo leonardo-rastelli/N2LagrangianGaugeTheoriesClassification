@@ -1,0 +1,1858 @@
+% The catalogue of Lagrangian 4d N=2 conformal gauge theories, and its Lean formalization.
+% Single-file version of the note (all sections and tables inlined).
+% Compiles with pdfLaTeX, XeLaTeX or LuaLaTeX.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyvrb}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta,shapes.geometric,fit,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+
+% Fonts for Lean code. The document compiles with pdfLaTeX, XeLaTeX or LuaLaTeX.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \newcommand{\leanfont}{\ttfamily\small}
+  % the Unicode symbols of the Lean statements, set in math at the width of a typewriter character
+  \usepackage{newunicodechar}
+  \newcommand{\leansym}[1]{\makebox[\fontcharwd\font`0]{\ensuremath{#1}}}
+  \newunicodechar{∧}{\leansym{\wedge}}
+  \newunicodechar{∨}{\leansym{\vee}}
+  \newunicodechar{∀}{\leansym{\forall}}
+  \newunicodechar{∈}{\leansym{\in}}
+  \newunicodechar{↔}{\leansym{\leftrightarrow}}
+  \newunicodechar{≤}{\leansym{\le}}
+\else
+  \usepackage{fontspec}
+  % loaded by file name, from the TeX distribution (package dejavu): no system font needed
+  \newfontfamily\leanfont{DejaVuSansMono.ttf}[Scale=0.80,BoldFont=DejaVuSansMono-Bold.ttf,ItalicFont=DejaVuSansMono-Oblique.ttf,BoldItalicFont=DejaVuSansMono-BoldOblique.ttf]
+\fi
+\DefineVerbatimEnvironment{lean}{Verbatim}{formatcom=\leanfont,frame=single,framesep=2mm,rulecolor=\color{gray!60},xleftmargin=2mm}
+\newcommand{\lc}[1]{{\leanfont #1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% groups
+\newcommand{\SU}[1]{\mathrm{SU}(#1)}
+\newcommand{\USp}[1]{\mathrm{USp}(#1)}
+\newcommand{\SO}[1]{\mathrm{SO}(#1)}
+\newcommand{\Gtwo}{G_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Lam}{\Lambda^2}
+\newcommand{\Sym}{S^2}
+\newcommand{\fund}{\square}
+% skeleton notation (Appendix A)
+\newcommand{\res}[1]{\ensuremath{{}^{+#1}}}
+\newcommand{\ptag}[1]{\ensuremath{{}^{\scriptscriptstyle(\mathbf{#1})}}}
+\newcommand{\full}{\ensuremath{{}^{\scriptscriptstyle(\mathrm{full})}}}
+\newcommand{\TODO}[1]{\textcolor{red!70!black}{[#1]}}
+
+\tikzset{
+  g/.style={draw, rounded corners=2pt, inner sep=2pt, minimum height=13pt, font=\scriptsize},
+  so/.style={g, fill=blue!9},
+  usp/.style={g, fill=red!9},
+  su/.style={g, fill=green!12},
+  ex/.style={g, fill=orange!18},
+  hlf/.style={thick},
+  ful/.style={double, double distance=1.6pt, thick},
+  rol/.style={thick, densely dashed},
+  fl/.style={font=\tiny, text=black!65},
+  tri/.style={draw, fill=black, minimum size=4pt, inner sep=0pt},
+}
+
+\title{A Lean formalization of the catalogue of\\ $\mathcal N=2$ superconformal gauge theories}
+\author{Siqi Chen, Anirudh Deb and Leonardo Rastelli\\[8pt]
+{\normalsize\itshape C.~N.~Yang Institute for Theoretical Physics, Stony Brook University,}\\
+{\normalsize\itshape Stony Brook, NY 11794-3840, USA}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bhardwaj and Tachikawa~\cite{BT} classified the four-dimensional $\mathcal N=2$ gauge theories that
+are conformal: a gauge algebra and a quaternionic representation for the hypermultiplets such that
+the one-loop $\beta$-function of every simple factor vanishes. We formalize their theorem in the
+proof assistant Lean~4. To state it we present the classification as an \emph{explicit catalogue}:
+one-factor theories, three rare theories, the $\SU{2}$ world, three families of loops, the finite and
+affine ADE quivers, $330$ infinite families of $\SO{8}$--$\USp{6}$ trunks, and a finite list of $265$
+sporadic quiver skeleta ($951$ theories). The statement ``a connected matter content is conformal if
+and only if it is in the catalogue'' is a theorem of the Lean library \texttt{N2Classification},
+proved with no \lc{sorry}, no \lc{native\_decide}, and only the standard axioms. As an application we
+formalize the combinatorial part of the classification of Lagrangian theories with no Higgs
+branch~\cite{HL}: every conformal theory with no continuous flavor symmetry and $n_h\le n_v$ either
+belongs to a short explicit list or has a Higgs branch, exhibited by an exact solution of the F-term
+equations.
+\end{abstract}
+
+\tableofcontents
+
+%==================================================================================================
+% sec-intro.tex
+%==================================================================================================
+\section{The answer in one page}\label{sec:intro}
+
+\paragraph{The question.} A Lagrangian $\mathcal N=2$ gauge theory in four dimensions has
+\begin{itemize}[nosep]
+\item a gauge algebra $\mathfrak g=\mathfrak g_1\oplus\dots\oplus\mathfrak g_k$, a sum of simple
+  factors, and
+\item hypermultiplets: a \emph{full} hypermultiplet in any representation $R$ (its scalars live in
+  $R\oplus\bar R$), or a \emph{half}-hypermultiplet in a pseudoreal representation $R$.
+\end{itemize}
+The theory is conformal when the one-loop $\beta$-function of every simple factor vanishes. In
+$\mathcal N=2$ this one-loop condition is exact. It is a finite system of equations, one per simple
+factor, in the Dynkin indices and dimensions of the irreducible representations involved
+(Section~\ref{sec:setup}). We only need to classify \emph{connected} theories, those whose factors
+cannot be split into two groups with no hypermultiplet charged under both, since every theory is a
+product of connected ones.
+
+\paragraph{The answer.} A connected conformal theory is exactly one of the following
+(Section~\ref{sec:catalogue}):
+
+\medskip
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l p{9.2cm} l@{}}
+\toprule
+family & description & size \\
+\midrule
+one factor & $\SU N$, $\USp{2n}$, $\SO N$ with rank-uniform matter, plus finite exceptional lists
+  (Table~\ref{tab:single}) & 4 series + finite \\
+rare & $\SU3\times\SU2$, $\Gtwo\times\SU4$, $\SO9\times\USp6$ with special 2-factor matter &
+  3 theories \\
+$\SU2$ world & every factor $\SU2$, trifundamentals allowed (Gaiotto's class \cite{Gaiotto}) &
+  1 family \\
+loops & affine $\tilde A$: $\SU N$ necklaces, $\SO{2n+2}$--$\USp{2n}$ necklaces, mixed
+  $\SU4/\USp4$ necklaces & 3 families \\
+ADE trees & quivers whose (effective) graph is a finite ADE or affine $\tilde D,\tilde E$ Dynkin
+  diagram, with node equations satisfied & infinite, by shape \\
+trunks & $\SO8$--$\USp6$ chains of any length with at least one of five \emph{exotic} ends &
+  330 families \\
+sporadic & a finite list of non-Dynkin, non-affine quivers (Appendix~\ref{app:sporadic}) &
+  265 skeleta, 951 theories \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Everything above is explicit:
+\begin{itemize}[nosep]
+\item the finite lists are printed in this document;
+\item the infinite families have explicit parametrisations;
+\item the ADE family is a decidable condition (balance at each node of an ADE-shaped graph).
+\end{itemize}
+
+\paragraph{What is proved.} In the Lean~4 library \texttt{N2Classification}:
+\begin{lean}
+theorem catalogue_iff (hfs : ∀ f ∈ fs, f.Adm) (hconn : ChargeConnected fs c)
+    (hpos : 0 < fs.length) :
+    InCatalogue fs c ↔ (∀ h ∈ c, Valid (gaugeOf fs) h) ∧ Conformal (gaugeOf fs) c
+\end{lean}
+In words: \emph{for a nonempty list of simple factors and a list of hypermultiplets whose charges
+connect all the factors, the matter content is a legitimate conformal one if and only if it lies in
+the catalogue.} Section~\ref{sec:lean} explains every symbol.
+\begin{itemize}[nosep]
+\item There is no \lc{sorry} anywhere in the library.
+\item The only axioms are \lc{propext}, \lc{Classical.choice} and \lc{Quot.sound}.
+\item There is no \lc{native\_decide}: the finite searches are checked by Lean's kernel
+  (\lc{decide +kernel}).
+\end{itemize}
+
+\paragraph{The Higgsless subset.} The catalogue is the input for the classification of the
+Lagrangian theories with no Higgs branch~\cite{HL}. Such a theory has no continuous flavor symmetry
+and satisfies $n_h\le n_v$. For these we prove (Section~\ref{sec:higgsless}):
+\begin{lean}
+theorem hl_upper (hfs : ∀ f ∈ fs, f.Adm) (hconn : ChargeConnected fs c)
+    (hpos : 0 < fs.length)
+    (h : (∀ h ∈ c, Valid (gaugeOf fs) h) ∧ Conformal (gaugeOf fs) c ∧
+      FlavorFree fs c ∧ NoMoreHypers fs c) :
+    InPaperList fs c ∨ HasHiggsWitness fs c
+\end{lean}
+In words: \emph{a conformal theory with no continuous flavor symmetry and $n_h\le n_v$ is on an
+explicit short list, or it has a Higgs branch}, exhibited by an exact solution of the F-term
+equations on which a gauge-invariant polynomial is non-zero. The list is that of~\cite{HL}. The
+converse, that the theories on the list have no Higgs branch, is established in~\cite{HL}, with one
+case supported by evidence only; it is formalized in part (Section~\ref{sec:hlconverse}).
+
+\paragraph{Relation to \cite{BT}.} The catalogue is the classification of Bhardwaj and Tachikawa,
+restricted to conformal theories (their paper treats all UV-complete ones), written out as explicit
+lists and proved in Lean. Their classification is confirmed. In writing out the lists we noticed
+only minor points: one further one-factor theory and a presumable misprint
+(Remark~\ref{rem:missing}), a presumable misprint in the matter content of one rare theory
+(Section~\ref{sec:multi}), and some differences of convention in the counting of branches
+(Sections~\ref{sec:trunks} and~\ref{sec:sporadic}).
+
+\paragraph{How to read this document.}
+\begin{itemize}[nosep]
+\item Sections~\ref{sec:setup}--\ref{sec:quiver} build the language step by step: budgets, one
+  factor, hypermultiplets between factors, and the quiver picture that organises everything.
+\item Section~\ref{sec:catalogue} is the catalogue itself, family by family, with diagrams.
+\item Sections~\ref{sec:lean} and~\ref{sec:proof} translate the Lean theorem and describe how the
+  proof is organised.
+\item Section~\ref{sec:higgsless} is the Higgsless subset.
+\item The appendices contain the notation for skeleta, the $\USp6$ trunk ends and the sporadic list.
+\end{itemize}
+
+%==================================================================================================
+% sec-setup.tex
+%==================================================================================================
+\section{Conformality as a budget equation}\label{sec:setup}
+
+\subsection{The equation}
+Let $\mathfrak g=\bigoplus_a\mathfrak g_a$ and let the hypermultiplets be irreducible
+representations $R=\bigotimes_a R_a$ of $\mathfrak g$. For a simple factor $\mathfrak g_a$ write
+$\ell(R_a)$ for the Dynkin index of $R_a$. We normalise it so that the fundamental of $\SU N$ has
+$\ell=1$, which gives $\ell(\mathrm{adj})=2h^\vee$. Seen from $\mathfrak g_a$, the representation
+$R$ is $\dim(R_b)$ copies of $R_a$ for each other factor $b$, so its index at $a$ is
+\[
+\ell_a(R)=\ell(R_a)\prod_{b\neq a}\dim R_b .
+\]
+The one-loop coefficient of $\mathfrak g_a$ vanishes exactly when
+\begin{equation}\label{eq:conf}
+\boxed{\;\sum_{\text{full }R}2\,\ell_a(R)\;+\;\sum_{\text{half }R}\ell_a(R)\;=\;T_a:=2\,\ell(\mathrm{adj}_a)=4h^\vee_a\;}
+\qquad\text{for every factor }a.
+\end{equation}
+We call $T_a$ the \emph{budget} of the factor. A hypermultiplet \emph{costs} $2\ell_a(R)$ at $a$ if
+it is full and $\ell_a(R)$ if it is half. Conformality says every budget is spent exactly.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+factor & $\SU N$ & $\USp{2n}$ & $\SO N$ & $\Gtwo$ & $F_4$ & $E_6$ & $E_7$ & $E_8$ \\
+\midrule
+budget $T=4h^\vee$ & $4N$ & $4n+4$ & $4N-8$ & $16$ & $36$ & $48$ & $72$ & $120$\\
+$\ell$ of defining rep & $1$ & $1$ & $2$ & $2$ & $6$ & $6$ & $12$ & -- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}[the simplest budgets]
+\begin{itemize}[nosep]
+\item $\SU N$ with $2N$ fundamentals: each full $\fund$ costs $2$, so the total is $4N=T$.
+\item $\USp{2n}$ with $4n+4$ half-hypermultiplets in $\fund$: each costs $1$.
+\item $\SO N$ with $N-2$ vectors: each full vector costs $4$, so the total is $4N-8$.
+\item Any group with one adjoint hypermultiplet: the cost is $2\ell(\mathrm{adj})=T$. This is
+  $\mathcal N=4$ super Yang--Mills.
+\end{itemize}
+\end{example}
+
+\begin{example}[a half-bifundamental]
+The bifundamental $(\mathbf 8_v,\mathbf 6)$ of $\SO8\times\USp6$ is pseudoreal, so a
+half-hypermultiplet is allowed. It costs $\ell(\mathbf 8_v)\cdot 6=12$ at $\SO8$ (budget $24$) and
+$\ell(\fund)\cdot 8=8$ at $\USp6$ (budget $16$). So:
+\begin{itemize}[nosep]
+\item an $\SO8$ between two $\USp6$'s spends $12+12=24$;
+\item a $\USp6$ between two $\SO8$'s spends $8+8=16$.
+\end{itemize}
+Both are exactly balanced. This is the ``trunk'' that runs through Section~\ref{sec:trunks}.
+\end{example}
+
+\subsection{Conventions}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Validity.} A hypermultiplet must be charged under at least one factor. A
+  half-hypermultiplet is allowed only in a pseudoreal representation: every factor's component is
+  self-conjugate and an odd number of them is pseudoreal. A full hypermultiplet in a pseudoreal $R$
+  is the same as two half-hypermultiplets in $R$.
+\item \textbf{Low rank.} We use the identifications
+  $\SU2=\USp2=\mathrm{Spin}(3)$, $\SU4=\mathrm{Spin}(6)$, $\USp4=\mathrm{Spin}(5)$ and $\SO8$
+  triality. One irreducible representation can therefore play several roles. For example, the
+  adjoint of $\SU2$ is the vector of $\SO3$, the $\Lam$ of $\SU4$ is the vector of $\SO6$, and the
+  $\mathbf 5$ of $\USp4$ is the vector of $\SO5$. These roles create most of the exotic theories
+  below.
+\item \textbf{No anomaly condition is needed.} Gauge anomalies cancel automatically for
+  $\mathcal N=2$ matter. The global (Witten) anomaly of $\USp$ factors is
+  $\sum_{\text{half}}\ell\bmod 2$, which equation \eqref{eq:conf} forces to be even.
+\item \textbf{Algebra, not group.} Only the Lie algebra and the representation are classified. Global
+  forms, discrete theta angles and similar data are not.
+\end{itemize}
+
+%==================================================================================================
+% sec-single.tex
+%==================================================================================================
+\section{One simple factor}\label{sec:single}
+
+With a single factor every hypermultiplet is an irreducible representation of $\mathfrak g$. Equation
+\eqref{eq:conf} becomes a knapsack problem: write $T=4h^\vee$ as a sum of costs $2\ell(R)$ (full) or
+$\ell(R)$ (half, $R$ pseudoreal). Only finitely many irreducible representations have
+$\ell(R)\le T$, so for each algebra this is a finite problem. Two facts organise the answer.
+
+\paragraph{Large rank.} The index of a representation grows much faster with rank than the budget,
+except for the defining representation, $\Lam$, $\Sym$ and the adjoint. Above a threshold, therefore,
+only these survive.
+
+\begin{theorem}[rank-uniform families; \lc{Targets/Families.lean}]\label{thm:uniform}
+\leavevmode
+\begin{itemize}[nosep]
+\item $\SU N$, $N\ge 14$: exactly $2N\,\fund$, $\ \Lam+(N+2)\fund$, $\ 2\Lam+4\fund$,
+  $\ \Sym+(N-2)\fund$, $\ \Sym+\Lam$, $\ \mathrm{adj}$.
+\item $\USp{2n}$, $n\ge 11$: exactly $(4n+4)\cdot\half\fund$, $\ \Lam_0+4\fund$, $\ \mathrm{adj}$.
+\item $\SO N$, $N\ge 22$: exactly $(N-2)\,V$ and $\mathrm{adj}$.
+\end{itemize}
+Here $\Lam$ and $\Sym$ of $\SU N$ may be replaced by their conjugates, and $\Lam_0$ is the
+traceless antisymmetric tensor of $\USp{2n}$.
+\end{theorem}
+
+These families make sense, and are conformal, at every rank where the representations exist. At
+low rank they are joined by a finite list of exceptions. We computed the complete solution of
+\eqref{eq:conf} for every algebra below the thresholds. Lean proves the same result with one
+kernel-checked certificate per algebra (\lc{Exceptional.lean}, \lc{Classical/*}).
+Table~\ref{tab:single} lists everything that is \emph{not} in the rank-uniform families.
+
+\paragraph{Notation.} $\half R$ is a half-hypermultiplet. $kR$ means $k$ full hypermultiplets; when
+$R$ is pseudoreal it also means $2k$ half-hypermultiplets. Representations are named by dimension,
+with the Dynkin label when needed.
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular}{@{}l p{11.8cm}@{}}
+\toprule
+algebra & conformal contents beyond the uniform families \\
+\midrule
+$\SU4$ & $3\,\mathbf 6+2\,\mathbf 4$ \quad (also $4\,\mathbf 6$ = $\SO6$ with $N-2$ vectors) \\
+$\SU5$ & $3\,\mathbf{10}+\mathbf 5$ \\
+$\SU6$ ($\mathbf{20}=\Lambda^3$ pseudoreal) &
+  $2\,\mathbf{20}$; \ $3\,\mathbf{15}$; \ $\mathbf 6+2\,\mathbf{15}+\half\mathbf{20}$; \
+  $\mathbf 6+\mathbf{21}+\half\mathbf{20}$; \ $2\,\mathbf 6+\mathbf{15}+\mathbf{20}$; \
+  $3\,\mathbf 6+\tfrac32\,\mathbf{20}$; \ $5\,\mathbf 6+\mathbf{15}+\half\mathbf{20}$; \
+  $6\,\mathbf 6+\mathbf{20}$; \ $9\,\mathbf 6+\half\mathbf{20}$ \\
+$\SU7$ & $\mathbf{35}+4\,\mathbf 7$ \quad ($\mathbf{35}=\Lambda^3$) \\
+$\SU8$ & $\mathbf{56}+\mathbf 8$ \quad ($\mathbf{56}=\Lambda^3$) \\
+\midrule
+$\USp4$ & $\half\,\mathbf{16}$; \ $2\,\mathbf 5+2\,\mathbf 4$; \ $3\,\mathbf 5$ \quad (the last
+  is $\SO5$ with $N-2$ vectors) \\
+$\USp6$ ($\mathbf{14}'=\Lambda^3_0$ pseudoreal) &
+  $2\,\mathbf{14}$; \ $\half\mathbf{14}'+\tfrac{11}{2}\mathbf 6$; \
+  $\half\mathbf{14}'+\mathbf{14}+\tfrac32\mathbf 6$; \ $\mathbf{14}'+3\,\mathbf 6$; \
+  $\tfrac32\mathbf{14}'+\half\mathbf 6$ \\
+$\USp8$ & $\half\,\mathbf{48}+3\,\mathbf 8$ \quad ($\mathbf{48}=\Lambda^3_0$) \\
+\midrule
+$\SO7$ & $k\,\mathbf 8_s+(5-k)\,\mathbf 7$, \ $k=1,\dots,5$ \\
+$\SO8$ & $n_v\mathbf 8_v+n_s\mathbf 8_s+n_c\mathbf 8_c$ with $n_v+n_s+n_c=6$ (28 contents; triality
+  permutes them) \\
+$\SO9$ & $k\,\mathbf{16}+(7-2k)\,\mathbf 9$, \ $k=1,2,3$ \\
+$\SO{10}$ & $k\,\mathbf{16}+(8-2k)\,\mathbf{10}$, \ $k=1,\dots,4$ \\
+$\SO{11}$ & $\tfrac k2\,\mathbf{32}+(9-2k)\,\mathbf{11}$, \ $k=1,\dots,4$ \\
+$\SO{12}$ & $\tfrac a2\,\mathbf{32}+\tfrac b2\,\mathbf{32}'+(10-2a-2b)\,\mathbf{12}$, \ $1\le a+b\le 5$ \\
+$\SO{13}$ & $\half\,\mathbf{64}+7\,\mathbf{13}$; \ $\mathbf{64}+3\,\mathbf{13}$ \\
+$\SO{14}$ & $\mathbf{64}+4\,\mathbf{14}$ \\
+\midrule
+$\Gtwo$ & $4\,\mathbf 7$ \\
+$F_4$, $E_6$, $E_7$, $E_8$ & $3\,\mathbf{26}$; \ $4\,\mathbf{27}$; \ $3\,\mathbf{56}$ (= $6\cdot\half\mathbf{56}$); \
+  only adj \\
+\bottomrule
+\end{tabular}
+\caption{All conformal one-factor theories outside the rank-uniform families of
+Theorem~\ref{thm:uniform}, besides the adjoint ($\mathcal N=4$), which every algebra has. For
+$\SU2$, $\SU3$, $\SU{N\ge9}$, $\USp{2n\ge10}$ and $\SO{N\ge15}$ the uniform families are the complete
+answer. Fractions count
+half-hypermultiplets, e.g.\ $\tfrac{11}{2}\mathbf 6$ means eleven half-hypermultiplets in the
+$\mathbf 6$ of $\USp6$.}
+\label{tab:single}
+\end{table}
+
+\begin{remark}[relation to the lists of \cite{BT}]\label{rem:missing}
+These lists agree with the one-factor lists of \cite{BT} (their Section~3.5), with two small
+exceptions.
+\begin{itemize}[nosep]
+\item $\SU6$ with $\mathbf{21}\oplus\half\mathbf{20}\oplus\mathbf 6$ is an interacting conformal
+  theory: the costs are $2\cdot 8+6+2=24=T$. We did not find it in the $\SU6$ list of \cite{BT},
+  whose entries with $\half\Lambda^3$ contain $\Lam$ and fundamentals only.
+\item For $\Gtwo$ one adjoint hypermultiplet saturates the budget, so the multiplicity $2$ given
+  for the adjoint in Table~2 of \cite{BT} is presumably a misprint.
+\end{itemize}
+$\USp4$ with $\half\,\mathbf{16}$ (Dynkin label $[1,1]$, pseudoreal, $\ell=12=T$) is theory (i) of
+the Higgsless list of~\cite{HL}.
+\end{remark}
+
+%==================================================================================================
+% sec-multi.tex
+%==================================================================================================
+\section{Hypermultiplets charged under several factors}\label{sec:multi}
+
+Take a hypermultiplet $R=R_1\otimes R_2\otimes\dots$ charged under several factors. At factor $a$ it
+costs $\ell(R_a)\prod_{b\ne a}\dim R_b$, at least half of that cost if it is a half-hypermultiplet.
+Dimensions grow fast, so this cost quickly exceeds the budget $T_a$. That leaves very few
+possibilities.
+
+\begin{proposition}[\cite{BT}, Tables 3--4; \lc{Semisimple/BTList.lean}]
+In a conformal theory every hypermultiplet is charged under at most three simple factors:
+\begin{itemize}[nosep]
+\item \textbf{local}: under one factor, using the representations of Section~\ref{sec:single};
+\item \textbf{2-gons}: under two factors, in a short list of bifundamental-like representations
+  (Table~\ref{tab:2gon});
+\item \textbf{3-gons}: under three factors, only $\half(\mathbf 2,\mathbf 2,\mathbf 2)$ of $\SU2^3$
+  or $\half(\mathbf 4,\mathbf 2,\mathbf 2)$ of $\USp4\times\SU2^2$.
+\end{itemize}
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
+\toprule
+2-gon & cost at left & cost at right & allowed range \\
+\midrule
+$\SU N$--$\SU M$, full $(\fund,\fund)$ & $2M$ & $2N$ & $N\le 2M$, $M\le 2N$ \\
+$\SU N$--$\USp{2m}$, full & $4m$ & $2N$ & $m\le N\le 2m+2$ \\
+$\SU N$--$\SO M$, full & $2M$ & $4N$ & $M/2\le N\le M-2$ \\
+$\USp{2m}$--$\USp{2n}$, full & $4n$ & $4m$ & $|m-n|\le 1$ \\
+$\SO N$--$\USp{2m}$, half & $4m$ & $N$ & $m+2\le N\le 4m+4$ \\
+$\SO7$--$\SU n$, full $(\mathbf 8_s,\fund)$ & $4n$ & $16$ & $n=4,5$ \\
+$\SO7$--$\USp{2m}$, half $(\mathbf 8_s,\fund)$ & $4m$ & $8$ & $m\le 5$ \\
+$\Gtwo$--$\USp{2m}$, half $(\mathbf 7,\fund)$ & $4m$ & $7$ & $m\le 4$ \\
+\bottomrule
+\end{tabular}
+\caption{The 2-gons, with their costs in the units of \eqref{eq:conf}. The range is where both
+costs fit in the budgets. Low-rank roles extend the table: an $\SU2$ can enter through its adjoint
+(as $\SO3$), an $\SU4$ through $\Lam$ (as $\SO6$), a $\USp4$ through its $\mathbf 5$ (as $\SO5$), and
+the three $\mathbf 8$'s of $\SO8$ are interchangeable.}
+\label{tab:2gon}
+\end{table}
+
+\paragraph{Three rare theories.} Three 2-gons are not part of any longer chain. Each occurs in
+exactly one connected theory (Lean: \lc{su3\_su2\_connected}, \lc{g2\_su4\_connected},
+\lc{so9\_usp6\_connected}):
+\begin{itemize}[nosep]
+\item R1: $\SU3\times\SU2$ with $\half(\mathbf 8,\mathbf 2)$;
+\item R2: $\Gtwo\times\SU4$ with $(\mathbf 7,\mathbf 4)\oplus\mathbf 4$;
+\item R3: $\SO9\times\USp6$ with $\half(\mathbf{16},\mathbf 6)\oplus\mathbf 9$.
+\end{itemize}
+In R3, the $\half(\mathbf{16},\mathbf6)$ saturates $\USp6$ (cost $1\cdot 16=16$) and costs
+$4\cdot 6=24$ at $\SO9$, leaving $28-24=4$, which one full vector fills. (Section~4.1 of \cite{BT} mentions a
+half-hypermultiplet in the $\mathbf 6$ of $\USp6$ at this point, presumably a misprint: the
+half-bifundamental already saturates $\USp6$.)
+
+\paragraph{The trifundamental.} The half-hypermultiplet $\half(\mathbf 2,\mathbf 2,\mathbf 2)$ costs
+$4$ at each $\SU2$, half of its budget. What remains at that $\SU2$ is too little for any other
+partner except another $\SU2$. So a trifundamental forces its whole connected component to be made
+of $\SU2$'s (Lean: \lc{su2\_world}). This is the $\SU2$ world of Section~\ref{sec:su2world}.
+
+\paragraph{The $\SO4$ node.} The other 3-gon, $\half(\mathbf 4,\mathbf 2,\mathbf 2)$, costs $8$ at
+each $\SU2$, using all of its budget, and $4$ at the $\USp4$. It is exactly a half-bifundamental of
+$\USp4\times\SO4$ with $\SO4=\SU2\times\SU2$. We therefore treat the pair of $\SU2$'s as one virtual
+$\SO4$ node. This keeps the quiver picture uniform.
+
+%==================================================================================================
+% sec-quiver.tex
+%==================================================================================================
+\section{The quiver picture}\label{sec:quiver}
+
+\subsection{Graph, labels and balance}
+Draw one vertex per simple factor and one edge per 2-gon. An $\SO4$ node from a 3-gon is one vertex;
+the trifundamental case is set aside (Section~\ref{sec:su2world}). The \emph{effective graph} counts:
+\begin{itemize}[nosep]
+\item a half-hypermultiplet edge once;
+\item a full hypermultiplet in a pseudoreal representation twice (it is two half-hypermultiplets);
+\item any other full edge once.
+\end{itemize}
+Every node carries a \emph{clean label} $Y$, roughly ``the size of its defining representation'':
+\[
+Y(\SU N)=N,\qquad Y(\USp{2n})=2n,\qquad Y(\SO N)=N-2,\qquad Y(\Gtwo)=4.
+\]
+There are small corrections for an $\SU2$ that uses its adjoint ($Y=1$) and for a $\USp4$ that acts
+as $\SO5$ ($Y=3$).
+
+\begin{example}[why these labels]
+In an orthosymplectic quiver with half-bifundamentals:
+\begin{itemize}[nosep]
+\item $\SO N$ has budget $4(N-2)=4Y$, and each $\USp{2m}$ neighbour costs $4m=2Y_j$. So
+  $\sum_{j\sim i}Y_j\le 2Y_i$.
+\item $\USp{2n}$ has budget $2Y+4$, and each $\SO{N_j}$ neighbour costs $N_j=Y_j+2$. So
+  $\sum_{j\sim i}(Y_j+2)\le 2Y_i+4$.
+\end{itemize}
+In both cases the neighbours' labels add up to at most twice the node's own, up to a small constant.
+Whatever is left is filled by local matter (vectors, fundamentals).
+\end{example}
+
+The same holds for every node and every edge type, with the edge weights $w_{ij}$ of the effective
+graph. Lean proves the general version (\lc{clean\_bal}, \lc{eff\_bal}):
+\begin{equation}\label{eq:balance}
+\sum_{j\sim i} w_{ij}\,Y_j\;\le\;2\,Y_i+\epsilon_i,\qquad 0\le\epsilon_i\le\text{small allowance}.
+\end{equation}
+
+\subsection{Why Dynkin diagrams appear}
+Ignore the allowance. Then \eqref{eq:balance} says that the generalised Cartan matrix $C=2-W$ of the
+graph has a positive vector $Y$ with $CY\ge 0$. By the Vinberg--Kac trichotomy \cite{Kac}, this
+forces the connected graph to be a Dynkin diagram of finite or affine type: finite ADE or
+affine $\tilde A,\tilde D,\tilde E$ when all edge weights are $1$, and one of the non-simply-laced
+patterns of Section~\ref{sec:ade} when there are double edges. The affine case requires $CY=0$, exact
+balance everywhere.
+
+With the allowance, the same conclusion holds once the labels are large. For any graph that is not a
+finite or affine ADE diagram, Lean proves that all labels are at most $100$ (\lc{eff\_nondynkin\_le100}).
+The census and the final Lean argument sharpen this to $42$. That bound is attained exactly once,
+by $E_{10}$ (Figure~\ref{fig:s265}).
+
+\subsection{Concavity, plateaus and trunks}
+The balance also implies a weak concavity of the labels (\lc{wconc'}). Root the graph at a node of
+maximal label. Then labels never increase going outwards, and two neighbours of the same node cannot
+both be at least as large as it unless they are equal to it.
+
+A \emph{plateau} is a node with two distinct neighbours of its own label. Two cases follow:
+\begin{itemize}[nosep]
+\item \textbf{A plateau exists.} The maximal-label nodes form a path or a cycle, every edge along it
+  is exactly balanced, and nothing else hangs on its interior. A cycle is a loop family. A path that
+  is not ADE has label $6$ and is an $\SO8$--$\USp6$ trunk.
+\item \textbf{No plateau.} Labels drop at least every two steps, and the root label is at most
+  $42$. Then a finite search of all rooted trees produces the sporadic list.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=4pt, fill=gray!6},
+  outc/.style={draw, rounded corners=3pt, align=center, font=\small\bfseries, inner sep=4pt, fill=blue!7},
+  ar/.style={-{Stealth[length=2mm]}, thick}, lab/.style={font=\scriptsize, midway, fill=white, inner sep=1pt}]
+\node[box] (s) at (0,0) {connected conformal theory};
+\node[outc] (one) at (-5.2,-1.4) {one factor\\ (Sec.~\ref{sec:single})};
+\node[outc] (rare) at (-2.2,-1.6) {rare R1--R3};
+\node[outc] (su2) at (1.2,-1.6) {$\SU2$ world};
+\node[box] (eff) at (4.6,-1.6) {effective graph};
+\node[outc] (cyc) at (0.6,-3.6) {loops ($\tilde A$)};
+\node[outc] (ade) at (4.2,-3.6) {ADE trees\\ (finite, $\tilde D$, $\tilde E$)};
+\node[box] (nd) at (8.2,-3.6) {non-Dynkin trees:\\ labels $\le 100$};
+\node[outc] (tr) at (6.2,-5.6) {trunks ($c=6$)};
+\node[outc] (sp) at (10.0,-5.6) {sporadic\\ (root label $\le 42$)};
+\draw[ar] (s) -- node[lab]{1 factor} (one);
+\draw[ar] (s) -- node[lab]{rare 2-gon} (rare);
+\draw[ar] (s) -- node[lab]{trifund.} (su2);
+\draw[ar] (s) -- node[lab]{otherwise} (eff);
+\draw[ar] (eff) -- node[lab]{cycle} (cyc);
+\draw[ar] (eff) -- node[lab]{ADE tree} (ade);
+\draw[ar] (eff) -- node[lab]{other tree} (nd);
+\draw[ar] (nd) -- node[lab]{plateau} (tr);
+\draw[ar] (nd) -- node[lab]{no plateau} (sp);
+\end{tikzpicture}}
+\caption{How a connected conformal theory lands in the catalogue. A cycle in the effective graph
+is the whole component, a loop of affine type $\tilde A$, at any label. The bound on the labels
+applies to the trees that are neither finite nor affine Dynkin diagrams. The families can overlap at
+the edges: for example, short trunks are $E_n$ quivers. Each arrow is a Lean theorem
+(Section~\ref{sec:proof}).}
+\label{fig:tree}
+\end{figure}
+
+%==================================================================================================
+% sec-catalogue.tex
+%==================================================================================================
+\section{The catalogue, family by family}\label{sec:catalogue}
+
+\paragraph{Pictures.} In the quiver diagrams, boxes are simple factors, coloured by type:
+\begin{itemize}[nosep]
+\item \tikz\node[so]{$\SO N$}; orthogonal, \tikz\node[usp]{$\USp{2n}$}; symplectic,
+  \tikz\node[su]{$\SU N$}; unitary, \tikz\node[ex]{$\Gtwo$}; other;
+\item a single line is a half-hypermultiplet in the bifundamental of the defining representations;
+\item a double line is a full hypermultiplet;
+\item a dashed line uses a low-rank role, with the representation written next to it
+  ($\mathbf 5$ of $\USp4$, $\mathbf 6=\Lam$ of $\SU4$, $\mathbf 3=\mathrm{adj}$ of $\SU2$,
+  $\mathbf 8_s$ of $\SO7$);
+\item a grey number next to a node is the budget left for local matter. For example:
+  \begin{itemize}[nosep]
+  \item $+r$ at $\SO N$ is $r/4$ vectors;
+  \item at $\USp{2n}$ it is $r$ half-fundamentals;
+  \item at $\SU N$ it is $r/2$ fundamentals (or other local representations of the same cost).
+  \end{itemize}
+\end{itemize}
+
+\subsection{One factor, and the rare theories}
+These are Theorem~\ref{thm:uniform}, Table~\ref{tab:single} and R1--R3 of
+Section~\ref{sec:multi}.
+
+\subsection{The \texorpdfstring{$\SU2$}{SU(2)} world}\label{sec:su2world}
+Every factor is $\SU2$. The hypermultiplets have spin at most $1$ under each factor:
+\begin{itemize}[nosep]
+\item half-trifundamentals $\half(\mathbf2,\mathbf2,\mathbf2)$, costing $4$ at each leg;
+\item bifundamentals $(\mathbf 2,\mathbf 2)$, costing $4$ at each end;
+\item $\half(\mathbf2,\mathbf3)$, costing $3$ at the doublet end and $8$ at the adjoint end;
+\item local doublets and adjoints.
+\end{itemize}
+The only condition is that every $\SU2$ is charged exactly $8$. These are Gaiotto's theories of class
+$\mathcal S$ of type $A_1$ \cite{Gaiotto}, together with their $\SO3$ decorations.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\node[su] (a) at (0,1.2) {$\SU2$};
+\node[su] (b) at (-1.4,-0.6) {$\SU2$};
+\node[su] (c) at (1.4,-0.6) {$\SU2$};
+\node[tri] (t1) at (-0.35,0.1) {};
+\node[tri] (t2) at (0.35,0.1) {};
+\foreach \x in {a,b,c} {\draw[hlf] (t1) -- (\x); \draw[hlf] (t2) -- (\x);}
+\begin{scope}[xshift=6cm]
+\node[su] (p) at (0,0) {$\SU2$};
+\node[su] (q) at (1.8,0) {$\SU2$};
+\node[su] (r) at (3.6,0) {$\SU2$};
+\draw[ful] (p) -- (q); \draw[ful] (q) -- (r);
+\node[fl, left=1pt of p] {$+4$}; \node[fl, right=1pt of r] {$+4$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two members of the $\SU2$ world. Left: three $\SU2$'s and two trifundamentals (black
+dots), the genus-two theory; each $\SU2$ is charged $4+4$. Right: a linear quiver with two flavours
+at each end. It is also an $A_3$ quiver of Section~\ref{sec:ade}.}
+\end{figure}
+
+\subsection{Loops (affine \texorpdfstring{$\tilde A$}{A})}\label{sec:loops}
+A cycle in the effective graph must be the whole component, with constant label and exact balance
+(\lc{emb\_df\_zero}). Exactly three families occur (\lc{InCycle}):
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $\SU N$ necklaces of any length $k\ge 2$, with bifundamentals between neighbours. For $k=2$
+  this is two bifundamentals; for $k=1$ it is the adjoint, a one-factor theory.
+\item $\SO{2n+2}$--$\USp{2n}$ alternating necklaces with half-bifundamentals, of even length, $n\ge2$.
+  Length $2$ is the full bifundamental of $\SO{2n+2}\times\USp{2n}$. For $n=2$, $\SO6=\SU4$ enters
+  through its $\Lam$.
+\item Mixed necklaces at label $4$: any cyclic word in $\SU4$ and $\USp4$ with no two adjacent
+  $\USp4$'s. Neighbouring $\SU4$'s share a bifundamental. An $\SU4$ meets a $\USp4$ through
+  $\half(\mathbf 6,\mathbf 4)$, with $\Lam=\SO6$.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\foreach \i in {0,...,5} {\node[su] (s\i) at ({60*\i+90}:1.5) {$\SU N$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0} {\draw[ful] (s\i) -- (s\j);}
+\node at (0,-2.3) {(a)};
+\begin{scope}[xshift=5.2cm]
+\foreach \i in {0,2,4} {\node[so] (o\i) at ({60*\i+90}:1.6) {$\SO{2n{+}2}$};}
+\foreach \i in {1,3,5} {\node[usp] (o\i) at ({60*\i+90}:1.6) {$\USp{2n}$};}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0} {\draw[hlf] (o\i) -- (o\j);}
+\node at (0,-2.3) {(b)};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\node[su] (m0) at (90:1.5) {$\SU4$};
+\node[su] (m1) at (162:1.5) {$\SU4$};
+\node[usp] (m2) at (234:1.5) {$\USp4$};
+\node[su] (m3) at (306:1.5) {$\SU4$};
+\node[usp] (m4) at (18:1.5) {$\USp4$};
+\draw[ful] (m0) -- (m1);
+\draw[rol] (m1) -- node[fl,left]{$\mathbf 6$} (m2);
+\draw[rol] (m2) -- node[fl,below]{$\mathbf 6$} (m3);
+\draw[rol] (m3) -- node[fl,right]{$\mathbf 6$} (m4);
+\draw[rol] (m4) -- node[fl,above right]{$\mathbf 6$} (m0);
+\node at (0,-2.3) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{The three loop families. In (c) every $\USp4$ sits between two $\SU4$'s, which use their
+$\Lam=\mathbf 6$. Budgets: $\SU4$ spends $8+8=16$, $\USp4$ spends $6+6=12$.}
+\end{figure}
+
+\subsection{ADE trees}\label{sec:ade}
+This family (\lc{InADE}) consists of all theories whose effective graph is a tree of finite ADE type,
+or of affine type $\tilde D_k$, $\tilde E_6$, $\tilde E_7$, $\tilde E_8$, and in which every node's
+budget is spent exactly (2-gon costs plus local matter). Membership is a decidable condition. The
+family is infinite for every shape, and the following parametrisations cover the common cases.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Unitary quivers} $\SU{N_i}$ on a graph $\Gamma$ with bifundamentals. The deficit
+  $d_i=2N_i-\sum_{j\sim i}N_j$ must be $\ge0$. It is filled by $d_i$ fundamentals, or by
+  $\Lam+(d_i-N_i+2)\fund$, $\Sym+(d_i-N_i-2)\fund$, and similar fills. On an affine shape, $d=0$ and
+  $N$ is a multiple of the null vector $\delta$.
+\item \textbf{Orthosymplectic quivers} with half-bifundamentals. $\SO{N_i}$ carries
+  $N_i-2-\sum_{j\sim i}m_j$ vectors and $\USp{2m_i}$ carries $4m_i+4-\sum_{j\sim i}N_j$
+  half-fundamentals; both numbers must be $\ge 0$.
+\item \textbf{Non-simply-laced patterns}, by the leading-order Cartan matrix:
+  \begin{itemize}[nosep]
+  \item $B/C$ type: an $\mathrm{SU}$ chain ending in one $\mathrm{USp}$ or one $\mathrm{SO}$ node, and an
+    $\mathrm{SO}$--$\mathrm{USp}$ chain ending in an $\mathrm{SU}$ node;
+  \item $F_4$ type: $\mathrm{SU}$--$\mathrm{SU}$=$\mathrm{USp}$--$\mathrm{SO}$ and $\mathrm{SU}$--$\mathrm{SU}$=$\mathrm{SO}$--$\mathrm{USp}$, where = is a full edge.
+  \end{itemize}
+\item \textbf{The $\tilde D$ drift} $\USp{2m}^2$--$\SO{4m+4}$--$\USp{4m+4}$--$\SO{4m+8}$--$\cdots$--$\SO{4a}$--$\USp{2a}^2$,
+  $1\le m<a$, with two fundamentals at each $\USp{2a}$ leaf. It is affine $\tilde D$, but its labels are
+  not proportional to $\delta$.
+\end{itemize}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\node[su] (c) at (0,0) {$\SU{2N}$};
+\node[su] (a1) at (-1.3,1) {$\SU N$}; \node[su] (a2) at (1.3,1) {$\SU N$};
+\node[su] (a3) at (-1.3,-1) {$\SU N$}; \node[su] (a4) at (1.3,-1) {$\SU N$};
+\foreach \x in {a1,a2,a3,a4} \draw[ful] (c) -- (\x);
+\node at (0,-1.9) {(a) $\tilde D_4$};
+\begin{scope}[xshift=7.2cm]
+\node[usp] (u) at (0,0) {$\USp{16}$};
+\node[so] (t) at (0,1.1) {$\SO{10}$};
+\node[so] (l1) at (-1.8,0) {$\SO{12}$}; \node[usp] (l2) at (-3.6,0) {$\USp4$};
+\node[so] (r1) at (1.8,0) {$\SO{14}$}; \node[usp] (r2) at (3.6,0) {$\USp8$}; \node[so] (r3) at (5.2,0) {$\SO6$};
+\draw[hlf] (u)--(t); \draw[hlf] (u)--(l1)--(l2); \draw[hlf] (u)--(r1)--(r2)--(r3);
+\node at (0,-1.9) {(b) finite $E_7$, no local matter};
+\end{scope}
+\end{tikzpicture}
+\caption{Two ADE trees. (a) The affine $\tilde D_4$ quiver, $N=\delta$ times $N$. (b) An
+orthosymplectic $E_7$ quiver in which every budget is spent by the 2-gons alone. For example,
+$\USp{16}$ spends $14+12+10=36$ and $\SO{14}$ spends $32+16=48$. It is theory (iii) of the
+companion paper on Higgsless SCFTs.}
+\end{figure}
+
+\subsection{Trunks}\label{sec:trunks}
+A plateau that is not part of an ADE diagram has label $6$ (\lc{plateau\_trunk\_family}). It is a
+chain of $\USp6$'s and $\SO8$'s joined by half-bifundamentals, with no local matter, and at least one
+of its two ends is \emph{exotic}. The family is
+\[
+T(E_a,E_b,L)\;=\;E_a\;\text{--}\;\underbrace{\USp6\;\text{--}\;\SO8\;\text{--}\;\USp6\;\text{--}\cdots}_{L\text{ interior nodes}}\;\text{--}\;E_b ,
+\]
+where:
+\begin{itemize}[nosep]
+\item $E_a$ is one of the $5$ exotic $\SO8$ end trees;
+\item $E_b$ is one of the $14$ $\SO8$ end trees ($L$ odd) or one of the $54$ $\USp6$ end trees
+  ($L$ even).
+\end{itemize}
+The $14$ $\SO8$ ends are listed below. The first five are the exotic ones, (E2) and the four
+variants of (E1). The $54$ $\USp6$ ends are in Appendix~\ref{app:ends}.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.92]
+\node[so] (a) at (0,0) {$\SO8$};
+\node[su] (b1) at (-1.6,0.9) {$\SU2$}; \node[su] (b2) at (-1.6,-0.9) {$\SU2$}; \node[su] (b3) at (-1.9,0) {$\SU2$};
+\draw[hlf] (a)--(b1); \draw[hlf] (a)--(b2); \draw[hlf] (a)--(b3);
+\node[usp] (t1) at (1.6,0) {$\USp6$}; \node[so] (t2) at (3.2,0) {$\SO8$}; \node[usp] (t3) at (4.8,0) {$\USp6$};
+\node (dots) at (6.2,0) {$\cdots$};
+\node[draw, dashed, rounded corners, font=\small, minimum height=16pt] (eb) at (7.6,0) {$E_b$};
+\draw[hlf] (a)--(t1)--(t2)--(t3)--(dots)--(eb);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (1.2,-0.45) -- (6.6,-0.45) node[midway,below=4pt,font=\small] {$L$ interior nodes, residual $0$};
+\end{tikzpicture}
+\caption{A trunk with the exotic end (E2) $=\SO8[\SU2^3]$. Each $\SO8$ is charged $12+12$ (or
+$3\cdot4+12$ at the end) and each $\USp6$ is charged $8+8$.}
+\label{fig:trunk}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.82, every node/.style={transform shape}]
+\newcommand{\stub}[1]{\node[usp] (u#1) at (0,-1.0) {$\USp6$}; \draw[hlf,dotted] (u#1) -- ++(0,-0.6);}
+\begin{scope}
+\node[so] (o) at (0,0) {$\SO8$}; \node[su] (x1) at (-1.0,0.9) {$\SU2$}; \node[su] (x2) at (0,1.8) {$\SU2$}; \node[su] (x3) at (1.0,0.9) {$\SU2$};
+\draw[hlf] (o)--(x1); \draw[hlf] (o)--(x2); \draw[hlf] (o)--(x3); \stub{a} \draw[hlf] (o)--(ua);
+\node at (0,-2.1) {(E2)};
+\end{scope}
+\begin{scope}[xshift=3.0cm]
+\node[so] (o) at (0,0) {$\SO8$}; \node[su] (x1) at (-0.8,1) {$\SU2$}; \node[usp] (y) at (0.8,1) {$\USp4$}; \node[so] (z) at (0.8,2.1) {$\SO4$};
+\draw[hlf] (o)--(x1); \draw[hlf] (o)--(y); \draw[hlf] (y)--(z); \stub{b} \draw[hlf] (o)--(ub);
+\node at (0,-2.1) {(E1a)};
+\end{scope}
+\begin{scope}[xshift=6.0cm]
+\node[so] (o) at (0,0) {$\SO8$}; \node[su] (x1) at (-0.8,1) {$\SU2$}; \node[usp] (y) at (0.8,1) {$\USp4$}; \node[su] (z) at (0.8,2.1) {$\SU2$};
+\draw[hlf] (o)--(x1); \draw[hlf] (o)--(y); \draw[ful] (y)--(z); \stub{c} \draw[hlf] (o)--(uc);
+\node at (0,-2.1) {(E1b)};
+\end{scope}
+\begin{scope}[xshift=9.0cm]
+\node[so] (o) at (0,0) {$\SO8$}; \node[su] (x1) at (-0.8,1) {$\SU2$}; \node[usp] (y) at (0.8,1) {$\USp4$}; \node[su] (z) at (0.8,2.1) {$\SU2$};
+\node[fl, right=1pt of z] {$+3$};
+\draw[hlf] (o)--(x1); \draw[hlf] (o)--(y); \draw[rol] (y)-- node[fl,left]{$\mathbf 5$} (z); \stub{d} \draw[hlf] (o)--(ud);
+\node at (0,-2.1) {(E1c)};
+\end{scope}
+\begin{scope}[xshift=12.0cm]
+\node[so] (o) at (0,0) {$\SO8$}; \node[su] (x1) at (-0.8,1) {$\SU2$}; \node[usp] (y) at (0.8,1) {$\USp4$}; \node[su] (z) at (0.8,2.1) {$\SU2$}; \node[su] (w) at (0.8,3.2) {$\SU2$};
+\draw[hlf] (o)--(x1); \draw[hlf] (o)--(y); \draw[rol] (y)-- node[fl,left]{$\mathbf 5$} (z); \draw[rol] (z)-- node[fl,left]{$\mathbf 3$} (w); \stub{e} \draw[hlf] (o)--(ue);
+\node at (0,-2.1) {(E1d)};
+\end{scope}
+\end{tikzpicture}
+\caption{The five exotic $\SO8$ ends. In each one the $\USp4$ spends $8$ on the $\SO8$ and $4$ on
+its tail: (E1a) the 3-gon $\half(\mathbf4,\mathbf2,\mathbf2)$, i.e.\ an $\SO4$ node; (E1b) a full
+bifundamental with $\SU2$; (E1c) $\half(\mathbf5,\mathbf2)$, with $\USp4$ acting as $\SO5$; (E1d)
+$\half(\mathbf5,\mathbf2)$ followed by $\half(\mathbf2,\mathbf3)$, with the last $\SU2$ acting as
+$\SO3$. They correspond to the four ``exceptional branches'' of \cite{BT}, which are (E2), (E1b),
+(E1a) and (E1d), together with (E1c), which is (E1d) with the last $\SU2$ not gauged.}
+\label{fig:exotic}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}r >{\raggedright\arraybackslash}p{11cm}@{}}
+\toprule
+\# & $\SO8$ end tree (the edge to the trunk $\USp6$ is not shown) \\
+\midrule
+% ---- table rows from so8_ends.tex
+1 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$] \\
+2 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+3 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+4 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+5 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+6 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\USp{4}$\res{4}] \\
+7 & $\SO{8}$\res{12} \\
+8 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$] \\
+9 & $\SO{8}$\res{4}[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+10 & $\SO{8}$\res{4}[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+11 & $\SO{8}$\res{4}[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+12 & $\SO{8}$\res{4}[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+13 & $\SO{8}$\res{4}[\allowbreak $\USp{4}$\res{4}] \\
+14 & $\SO{8}$\res{8}[\allowbreak $\SU{2}$] \\
+\bottomrule
+\end{tabular}
+\caption{The $14$ $\SO8$ ends, exactly as in the Lean literal \lc{so8Ends}. Entries 1--5 are exotic;
+the others are of type $A$ (a path) or $D$ (a fork). Notation: Appendix~\ref{app:notation}.}
+\label{tab:so8ends}
+\end{table}
+
+\paragraph{Counting.} A family is an unordered pair of ends with at least one exotic end:
+\[
+\underbrace{\tbinom52+5}_{\text{exotic--exotic}}+\underbrace{5\cdot 9}_{\text{exotic--other }\SO8}+\underbrace{5\cdot 54}_{\text{exotic--}\USp6}=15+45+270=330 .
+\]
+Each family is infinite in $L$. Its shape depends on $L$, as the table below shows. Short members
+can be finite $E_n$ or affine $\tilde E_n$ quivers, because the exotic end
+$T(1,2,\cdot)$ followed by a short trunk is an $E_n$ diagram; five members with $L=0$, an exotic
+end joined to a single $\USp6$ leaf, are of type $D$ or $\tilde D$. From $L=5$ on, every member is
+non-Dynkin. (The statement in \cite{BT} that non-Dynkin quivers are finite in number refers to the
+quivers outside the trunk families, which they describe separately.)
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$L$ & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+non-Dynkin & 109 & 36 & 203 & 51 & 267 \\
+finite $E$ / affine $\tilde E$ & 113 / 43 & 19 / 5 & 27 / 40 & 3 / 6 & 0 / 3\\
+finite $D$ or affine $\tilde D$ & 5 & 0 & 0 & 0 & 0\\
+\midrule
+total & 270 & 60 & 270 & 60 & 270 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The sporadic list}\label{sec:sporadic}
+Everything else is a non-Dynkin tree without plateau, with root label $M\le 42$. There are $265$
+\emph{skeleta}. A skeleton is the tree together with node kinds, the representations on each edge
+and the budget left at each node. They give $951$ \emph{theories}, once the local fills and $\SO8$
+triality choices are counted up to automorphisms.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+max label $M$ & 5 & 6 & 9 & 10 & 14 & 18 & 21 & 22 & 30 & 42 & total \\
+\midrule
+skeleta & 70 & 35 & 18 & 69 & 41 & 21 & 1 & 4 & 5 & 1 & \textbf{265} \\
+theories & 74 & 351 & 22 & 315 & 134 & 40 & 1 & 6 & 7 & 1 & \textbf{951} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent They have $6$ to $13$ simple factors. Every branch point is an $\mathrm{SO}$ node. The shapes
+are:
+\begin{itemize}[nosep]
+\item one trivalent vertex with arms $(1,2,k)$, $k=6,\dots,9$ (48 skeleta);
+\item one trivalent vertex with arms $(1,3,k)$ (56), or $(1,4,4)$, $(1,4,5)$, $(1,5,5)$ (12);
+\item one trivalent vertex with arms $(2,2,3)$, $(2,3,3)$, $(3,3,3)$, all at $\SO8$ (10);
+\item one vertex of valence $4$ (92), $5$ (13) or $6$ (1);
+\item two branch points (32), or three (1).
+\end{itemize}
+The full list, in a compact notation, is Appendix~\ref{app:sporadic}. Arm lengths count nodes. A
+graph whose arm ends in the tail $\USp4\!=\!\SO5$--$\SU2$--$\SO3$ is one node longer than the same
+graph with the tail $\USp4$--$\SO4$ (Figure~\ref{fig:s254}); the arm lengths quoted in \cite{BT}
+appear to refer to the latter.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.88, every node/.style={transform shape}]
+\node[so] (c) at (0,0) {$\SO{44}$};
+\node[usp] (t) at (0,1.1) {$\USp{20}$};
+\node[usp] (r1) at (1.6,0) {$\USp{28}$}; \node[so] (r2) at (3.2,0) {$\SO{16}$};
+\node[usp] (l1) at (-1.6,0) {$\USp{36}$}; \node[so] (l2) at (-3.2,0) {$\SO{32}$}; \node[usp] (l3) at (-4.8,0) {$\USp{24}$};
+\node[so] (l4) at (-6.4,0) {$\SO{20}$}; \node[usp] (l5) at (-8.0,0) {$\USp{12}$}; \node[so] (l6) at (-9.4,0) {$\SO8$};
+\draw[hlf] (c)--(t); \draw[hlf] (c)--(r1)--(r2); \draw[hlf] (c)--(l1)--(l2)--(l3)--(l4)--(l5)--(l6);
+\end{tikzpicture}
+\caption{S265, the sporadic theory with the largest label: $E_{10}=T(1,2,6)$, centre $\SO{44}$
+($Y=42$), no local matter. The centre spends $40+56+72=168=4\cdot44-8$.}
+\label{fig:s265}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.84, every node/.style={transform shape}]
+\node[so] (c) at (0,0) {$\SO{20}$};
+\node[usp] (t) at (0,1.1) {$\USp8$};
+\node[usp] (r1) at (1.6,0) {$\USp{12}$}; \node[so] (r2) at (3.1,0) {$\SO8$};
+\node[usp] (l1) at (-1.6,0) {$\USp{16}$}; \node[so] (l2) at (-3.2,0) {$\SO{16}$}; \node[usp] (l3) at (-4.8,0) {$\USp{12}$};
+\node[so] (l4) at (-6.3,0) {$\SO{12}$}; \node[usp] (l5) at (-7.7,0) {$\USp8$}; \node[so] (l6) at (-9.0,0) {$\SO8$};
+\node[usp] (l7) at (-9.0,-1.2) {$\USp4$}; \node[su] (l8) at (-7.4,-1.2) {$\SU2$}; \node[su] (l9) at (-5.8,-1.2) {$\SU2$};
+\draw[hlf] (c)--(t); \draw[hlf] (c)--(r1)--(r2); \draw[hlf] (c)--(l1)--(l2)--(l3)--(l4)--(l5)--(l6)--(l7);
+\draw[rol] (l7) -- node[fl,below]{$\mathbf 5$} (l8); \draw[rol] (l8) -- node[fl,below]{$\mathbf 3$} (l9);
+\end{tikzpicture}
+\caption{S254, $T(1,2,9)$ with centre $\SO{20}$. Its long arm ends in the same $\SO5/\SO3$ tail as the
+exotic end (E1d), in place of the tail $\USp4$--$\SO4$ of $T(1,2,8)$. It is exactly conformal.}
+\label{fig:s254}
+\end{figure}
+
+%==================================================================================================
+% sec-lean.tex
+%==================================================================================================
+\section{The Lean theorem, read in words}\label{sec:lean}
+
+\subsection{The statement}
+The main theorem is in \lc{Targets/Catalog.lean}:
+\begin{lean}
+namespace N2.Catalogue
+open Semisimple
+
+theorem catalogue_iff {fs : List Factor} {c : List SHyper}
+    (hfs : ∀ f ∈ fs, f.Adm)
+    (hconn : ChargeConnected fs c)
+    (hpos : 0 < fs.length) :
+    InCatalogue fs c ↔ (∀ h ∈ c, Valid (gaugeOf fs) h) ∧ Conformal (gaugeOf fs) c
+\end{lean}
+\begin{lean}
+#print axioms N2.Catalogue.catalogue_iff
+-- 'N2.Catalogue.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{lean}
+The two directions are also stated separately: \lc{catalogue\_sound} ($\Rightarrow$) and
+\lc{catalogue\_complete} ($\Leftarrow$).
+
+\subsection{The data: a gauge algebra and a list of hypermultiplets}
+\begin{description}[leftmargin=0pt, style=nextline]
+\item[\lc{fs : List Factor}] The simple factors, in order. \lc{Factor} has the constructors
+  \lc{A n}, \lc{B n}, \lc{C n}, \lc{D n}, \lc{G2}, \lc{F4}, \lc{E6}, \lc{E7}, \lc{E8}, for
+  $\mathfrak{su}(n{+}1)$, $\mathfrak{so}(2n{+}1)$, $\mathfrak{usp}(2n)$, $\mathfrak{so}(2n)$ and the
+  exceptional algebras.
+\item[\lc{f.Adm}] Admissible rank: \lc{A n} with $n\ge1$, \lc{B n} and \lc{C n} with $n\ge 2$,
+  \lc{D n} with $n\ge4$. This removes the duplicates $\mathfrak{so}(3)$, $\mathfrak{so}(4)$ and
+  $\mathfrak{so}(6)$, which appear as $\mathfrak{su}(2)$, $\mathfrak{su}(2)^2$ and $\mathfrak{su}(4)$.
+  Both labellings $\mathfrak{so}(5)=$ \lc{B 2} and $\mathfrak{usp}(4)=$ \lc{C 2} are allowed.
+\item[\lc{gaugeOf fs}] The list of \lc{SimpleData} of the factors: rank, explicit roots and coroots,
+  and the functions \lc{dim} (Weyl dimension formula), \lc{ind} (Dynkin index, from the Casimir),
+  \lc{selfDual} and \lc{pseudoreal} (via $-w_0$ and the parity of $\langle\lambda,2\rho^\vee\rangle$),
+  and \lc{target} $=2\,$\lc{ind}(adj). All of these are computed from root data that the kernel
+  checks.
+\item[\lc{c : List SHyper}] The hypermultiplets, one irreducible representation each, repeated
+  according to multiplicity. An \lc{SHyper} has:
+  \begin{itemize}[nosep]
+  \item \lc{ws}: one highest weight (Dynkin labels) per factor, with the zero weight meaning
+    ``uncharged'';
+  \item a flag \lc{half}: \lc{true} for a half-hypermultiplet, \lc{false} for a full one.
+  \end{itemize}
+\end{description}
+
+\subsection{The physics conditions}
+\begin{description}[leftmargin=0pt, style=nextline]
+\item[\lc{Valid gs h}] $h$ is a legitimate hypermultiplet:
+  \begin{itemize}[nosep]
+  \item it has one weight of the right length for each factor;
+  \item it is charged under at least one factor;
+  \item if it is a half-hypermultiplet, the representation is pseudoreal: every component is
+    self-conjugate and an odd number of them is pseudoreal.
+  \end{itemize}
+\item[\lc{contribAt gs a h}] $=$ \lc{mulH h} $\cdot$ \lc{ind}$_a(w_a)\cdot\prod_{b\neq a}$\lc{dim}$_b(w_b)$,
+  where \lc{mulH} is $2$ for a full and $1$ for a half hypermultiplet. This is the cost of $h$ at
+  factor $a$ in equation \eqref{eq:conf}.
+\item[\lc{Conformal gs c}] For every factor $a$, $\sum_{h\in c}$\lc{contribAt gs a h} $=$
+  \lc{targetAt gs a}. This is equation \eqref{eq:conf}: every one-loop $\beta$-function vanishes.
+\item[\lc{ChargeConnected fs c}] Join two factors when some hypermultiplet is charged under both
+  (\lc{linkA}). The resulting graph on the factors is connected.
+\item[\lc{0 < fs.length}] There is at least one gauge factor.
+\end{description}
+So the right-hand side of the theorem reads: \emph{all hypermultiplets are legitimate and the theory
+is conformal}.
+
+\subsection{The catalogue}
+\lc{InCatalogue fs c} is the disjunction of seven predicates (\lc{Catalogue/Defs.lean}). Six of them
+are built from one notion.
+
+\paragraph{Skeleta and realisation.} A \lc{Skeleton} (\lc{Catalogue/Data.lean}) is a finite labelled
+graph:
+\begin{itemize}[nosep]
+\item nodes carry a kind (a \lc{Factor}, or the virtual \lc{so4}), a clean label and a residual
+  budget;
+\item edges carry the representation used at each end (\lc{F} defining, \lc{V} vector, \lc{adj},
+  \lc{L2}, \lc{S} spinor, \lc{seven}) and a half/full flag.
+\end{itemize}
+\lc{Realizes s fs c} says that the theory $(fs,c)$ is an instance of $s$. Precisely, there is an
+assignment of factors to nodes ($\varphi,\psi$; an \lc{so4} node takes two $\SU2$ factors) such that:
+\begin{enumerate}[nosep]
+\item the assignment is a bijection onto the factors, and each factor has its node's kind
+  ($\mathfrak{usp}(4)$ nodes may be realised by $\mathfrak{so}(5)$);
+\item every edge is realised by one hypermultiplet with the edge's half/full flag, or by two
+  half-hypermultiplets for a full pseudoreal edge. Each end weight plays the role prescribed by the
+  edge (\lc{roles}), so $\SU N$ conjugation and $\SO8$ triality are built in. An edge into an
+  \lc{so4} node is the 3-gon $\half(\mathbf4,\mathbf2,\mathbf2)$;
+\item the remaining hypermultiplets are legitimate and local, charged under one factor only;
+\item at every factor, the local hypermultiplets spend exactly the residual budget of its node.
+\end{enumerate}
+
+\paragraph{The seven families.}
+\begin{description}[leftmargin=0pt, style=nextline]
+\item[\lc{InSingle}] One factor, \lc{fs = [f]}, and the content is conformal for that factor. The
+  explicit solution of this condition is a separate set of theorems:
+  \begin{itemize}[nosep]
+  \item one per algebra below the rank thresholds, for example \lc{classification\_G2},
+    \lc{classification\_C2}, \dots, each proved by a kernel-checked certificate;
+  \item \lc{classification\_SU}, \lc{\_USp}, \lc{\_SOodd}, \lc{\_SOeven} above the thresholds.
+  \end{itemize}
+  Each states that a content is conformal if and only if its multiplicity vector lies in an
+  explicit finite list. Table~\ref{tab:single} prints these lists.
+\item[\lc{Rare}] $(fs,c)$ is one of $12$ explicit literals (\lc{rareList}): R1--R3 in both factor
+  orders and all conjugations.
+\item[\lc{InSU2World}] All factors are $\SU2$, all hypermultiplets have spin $\le1$ at every factor,
+  and the explicit load \lc{su2Load} is $8$ at every factor.
+\item[\lc{InCycle}] $(fs,c)$ realises \lc{suLoop n k} ($k\ge2$), \lc{soUspLoop n k} ($n\ge2$), or
+  \lc{mixLoop w} for a word \lc{w} with no two cyclically adjacent $\USp4$'s.
+\item[\lc{InADE}] $(fs,c)$ realises some skeleton $s$ such that:
+  \begin{itemize}[nosep]
+  \item the node equations hold, i.e.\ each residual is the budget minus the 2-gon load
+    (\lc{budgetOK}, a Boolean check);
+  \item the effective graph of $s$ (\lc{effAdj}) is isomorphic to a finite ADE diagram or to
+    $\tilde D_k$, $\tilde E_6$, $\tilde E_7$, $\tilde E_8$ (\lc{IsTreeADE}).
+  \end{itemize}
+\item[\lc{InTrunk}] $(fs,c)$ realises \lc{trunk ea eb L}, where:
+  \begin{itemize}[nosep]
+  \item \lc{ea} is among the first five entries of \lc{so8Ends}, the exotic ends;
+  \item \lc{eb} is in \lc{so8Ends} with $L$ odd, or in \lc{usp6Ends} with $L$ even.
+  \end{itemize}
+  \lc{trunk} inserts $L$ alternating $\USp6$/$\SO8$ nodes joined by half-bifundamentals.
+\item[\lc{InSporadic}] $(fs,c)$ realises one of the $265$ literal skeleta in \lc{sporadic}.
+\end{description}
+
+\subsection{The theorem in one paragraph}
+\begin{quote}
+Let $\mathfrak g$ be a nonzero semisimple Lie algebra, given as a list of simple factors without
+low-rank duplicates. Let $c$ be a finite list of hypermultiplets, each an irreducible representation
+marked full or half, such that the hypermultiplets connect all the simple factors. Then every
+hypermultiplet in $c$ is legitimate (charged, and pseudoreal if half) and every one-loop
+$\beta$-function vanishes \emph{if and only if}, after relabelling the factors and allowing the
+standard low-rank identifications, conjugations and triality, $(\mathfrak g,c)$ is one of the
+following:
+\begin{itemize}[nosep]
+\item a conformal one-factor theory;
+\item one of the three rare theories;
+\item a member of the $\SU2$ world;
+\item one of the three necklaces;
+\item a balanced ADE-shaped quiver;
+\item an $\SO8$--$\USp6$ trunk with an exotic end;
+\item an instance of one of the $265$ sporadic skeleta.
+\end{itemize}
+\end{quote}
+
+\subsection{What the formal statement does and does not capture}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Exactly the combinatorics.} The theorem is about Lie algebras, highest weights and the
+  one-loop condition, which is exact for $\mathcal N=2$. It says nothing about global forms, discrete
+  data, or dynamics beyond the $\beta$-function.
+\item \textbf{Two families are conditions rather than lists.} \lc{InSingle} and \lc{InADE} are
+  decidable conditions. For \lc{InSingle}, the per-algebra theorems above turn the condition into
+  explicit lists. For \lc{InADE}, the condition is ``an ADE-shaped graph with balanced nodes'', which
+  is the natural parametrisation of an infinite family. The loops, trunks, rare and sporadic theories
+  are explicit literals or explicitly parametrised skeleta.
+\item \textbf{Theories versus skeleta.} \lc{Realizes} quantifies over the local matter that fills
+  each residual. The $265$ sporadic skeleta therefore stand for $951$ theories. The local fills of a
+  residual are the one-factor lists, restricted to the leftover budget.
+\item \textbf{Overlaps are allowed.} \lc{InCatalogue} is a disjunction, so a theory can sit in two
+  families. For example, a trunk of length $0$ can be an $E_7$ quiver.
+\end{itemize}
+
+%==================================================================================================
+% sec-proof.tex
+%==================================================================================================
+\section{How the proof is organised}\label{sec:proof}
+
+\paragraph{Soundness} (catalogue $\Rightarrow$ conformal, \lc{catalogue\_sound}). Each family is
+checked once:
+\begin{itemize}[nosep]
+\item one-factor theories: by definition;
+\item the rare theories: a kernel computation;
+\item the sporadic skeleta and the trunk ends: their budget identities, by kernel computation;
+\item trunks: by induction on $L$;
+\item the necklaces and the $\SU2$ world: parametrically.
+\end{itemize}
+The bridge from skeleton budgets to the true $\beta$-functions is \lc{realizes\_conformal}. It rests
+on a table of the roles a weight can play, with their indices and dimensions, valid at all ranks.
+
+\paragraph{Completeness} (conformal $\Rightarrow$ catalogue). The cases follow
+Figure~\ref{fig:tree}. Every arrow is a proved theorem:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabular}{@{}p{4.3cm} p{5.6cm} p{5.1cm}@{}}
+\toprule
+step & content & Lean \\
+\midrule
+components & a charge component of a conformal theory is conformal & \lc{component\_content} \\
+exceptional, rare & $F_4,E_{6,7,8}$ are isolated; a rare 2-gon forces R1--R3 &
+  \lc{exceptional\_connected}, \lc{*\_connected} \\
+$\SU2$ world & a trifundamental forces all factors to be $\SU2$ & \lc{su2\_world} \\
+balance & \eqref{eq:balance} on the effective graph & \lc{clean\_bal}, \lc{eff\_bal} \\
+Vinberg bound & non-Dynkin $\Rightarrow$ every label $\le100$ & \lc{eff\_nondynkin\_le100} \\
+plateau $\Rightarrow$ trunk or loop & label $6$, exotic end, the other end in the census &
+  \lc{plateau\_trunk\_family}, \lc{trk\_trunk\_bridge}, \lc{cycle\_bridge\_proof} \\
+ADE shapes & an ADE component is \lc{InADE} & \lc{c7b\_compADE} \\
+no plateau $\Rightarrow$ search tree & the theory is a rooted tree accepted by the search model
+  \lc{Br}, root label $M\le100$ & \lc{bridge\_of\_cycle2}, \lc{br2\_cycle2} \\
+finite search, $M\le14$ & memoised table (647 states), every non-ADE tree is in the list &
+  \lc{finAt\_le14} \\
+finite search, $15\le M\le42$ & arm classification below label 11, 70 root checks &
+  \lc{bnd\_mid} \\
+no sporadics above 42 & for every $M\ge43$ (not only $\le100$) all trees are finite or affine ADE;
+  equality at $E_{10}$ & \lc{p6\_large} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The bound 42.} Below any node of label at least $11$, every hanging subtree is of type
+$A_n$ or $D$. This comes from a determinant invariant: $D=\det(2-A)$ of the subtree together with its
+first minor. The determinants satisfy an exact identity relating the labels of a node and its parent.
+At the root this leaves a case analysis on the classes of the arms. Every non-ADE arrangement forces
+$M\le 42$. The extreme case is $E_{10}=T(1,2,6)$, where the inequality is tight and the root is
+$\SO{44}$ (S265).
+
+\paragraph{Trust base.}
+\begin{itemize}[nosep]
+\item Lean~4.35.0~\cite{Lean4}, core library only (no Mathlib).
+\item About $870$ modules and $150\,000$ lines: about $410$ modules and $50\,000$ lines for the
+  catalogue theorem, the rest for the Higgsless results of Section~\ref{sec:higgsless}.
+\item Axioms: \lc{propext}, \lc{Classical.choice}, \lc{Quot.sound}.
+\item No \lc{sorry} and no \lc{native\_decide}. Every finite search is run by the kernel through
+  \lc{decide +kernel}, split over several hundred files.
+\item Build: in our build (three threads) the library compiles in under an hour. Most modules take
+  less than ten seconds, twelve take more than a minute, and the two longest about ten minutes
+  each. One module needs about $34$~GB of memory.
+\end{itemize}
+The Python census (\texttt{scripts/census/}, exact arithmetic) was used to discover the lists and to
+cross-check them, including by brute force on small trees. It is not part of the trusted base.
+
+\paragraph{Availability.} The library is available at
+\url{https://github.com/leonardo-rastelli/N2LagrangianGaugeTheoriesClassification}; the version
+described here is the release \texttt{v1.0}. It has no dependencies and builds with
+\lc{lake build}. The \texttt{README} of the repository explains how to print the axioms of
+\lc{catalogue\_iff} and \lc{hl\_upper}.
+
+%==================================================================================================
+% sec-higgsless.tex
+%==================================================================================================
+\section{The Higgsless subset}\label{sec:higgsless}
+
+\subsection{Why it matters}
+By the SCFT/VOA correspondence~\cite{BLLPRV}, every four-dimensional $\mathcal N=2$ SCFT has an
+associated vertex operator algebra, and the Higgs branch is conjectured to be the associated variety
+of that VOA~\cite{BR}. A $C_2$-cofinite (``lisse'') VOA can only arise from a theory with no Higgs
+branch, and conjecturally every such theory gives one. Within the Lagrangian theories, the
+\emph{Higgsless} ones are a natural and very small subset. The catalogue reduces their
+classification to two questions:
+\begin{enumerate}[nosep]
+\item \textbf{Counting.} Which conformal theories pass the obvious necessary conditions?
+\item \textbf{Algebra.} Which of those survivors actually have a non-trivial Higgs branch?
+\end{enumerate}
+The first question is pure combinatorics and is a Lean theorem
+(Section~\ref{sec:hlnecessary}). For the second, the main result is the upper bound of
+Section~\ref{sec:hlupper}: every theory outside a short list has a Higgs branch, a Lean theorem
+with no hypothesis. The converse, that the theories of the list have none, is formalized in part
+(Section~\ref{sec:hlconverse}).
+
+\subsection{Necessary conditions}\label{sec:hlnecessary}
+A continuous flavor symmetry gives a moment map, which is a Higgs branch operator. A Higgsless
+theory therefore has none. In Lagrangian terms this means two things:
+\begin{itemize}[nosep]
+\item all matter is in half-hypermultiplets, since a full hypermultiplet carries a $\mathrm U(1)$
+  or $\mathrm{Sp}(1)$ symmetry;
+\item no irreducible half-hypermultiplet appears twice, since $k$ copies carry $\mathrm O(k)$.
+\end{itemize}
+A second necessary condition is $n_h\le n_v$. Counting $2n_h$ coordinates, $n_v$ F-terms and
+$n_v$ gauge directions suggests it, but is not a proof: for a general group action the quotient
+can be smaller than the count, because the fibre over the origin can be large. The symplectic
+structure supplies the argument.
+
+\begin{proposition}\label{prop:nhnv}
+Let $G$ be a reductive group with $\dim G=n_v$, $V$ a symplectic representation with form
+$\omega$ and $\dim V=2n_h$, and $\mu(v)(\xi)=\omega(v,\xi v)$ its moment map. If
+$\mu^{-1}(0)/\!\!/G$ is a point, then $n_h\le n_v$.
+\end{proposition}
+\begin{proof}
+Let $X$ be an irreducible component of $\mu^{-1}(0)$. Since $\mu^{-1}(0)$ contains $0$ and is cut
+out by $n_v$ equations, $\dim X\ge 2n_h-n_v$. The component $X$ is $G$-stable, and by assumption
+every invariant of positive degree vanishes on it, so $X$ lies in the null cone. By the
+Hilbert--Mumford criterion~\cite{MFK,Kempf} the null cone is a finite union of sets $G\cdot V_+(\lambda)$, where
+$V_+(\lambda)$ is the sum of the weight spaces of strictly positive weight of a one-parameter
+subgroup $\lambda$. As $X$ is irreducible, $G\cdot Y$ is dense in $X$ for some $\lambda$ and some
+irreducible $Y\subset X\cap V_+(\lambda)$, and at a generic point $x\in Y$
+\[ T_xX=\mathfrak g\cdot x+T_xY , \]
+the map $G\times Y\to X$ being dominant in characteristic zero. The form $\omega$ vanishes on
+this space:
+\begin{itemize}[nosep]
+\item $\omega$ pairs the weight $a$ of $\lambda$ only with the weight $-a$, so $V_+(\lambda)$ is
+  isotropic, and so is $T_xY$;
+\item $d\mu_x(w)(\xi)=2\,\omega(w,\xi x)$, so $\ker d\mu_x$ is the $\omega$-orthogonal of
+  $\mathfrak g\cdot x$; since $T_xX\subset\ker d\mu_x$, the space $\mathfrak g\cdot x$ is
+  orthogonal to all of $T_xX$.
+\end{itemize}
+Hence $T_xX$ is isotropic and $\dim X\le n_h$. With the lower bound, $2n_h-n_v\le n_h$.
+\end{proof}
+
+The proposition needs no conformality or flavor assumption, and covers half-hypermultiplets
+($V$ pseudoreal) and full ones ($V=R\oplus R^*$) alike. So a Lagrangian theory with $n_h>n_v$
+has a Higgs branch of positive dimension, and the restriction to $n_h\le n_v$ in the
+classification below loses nothing. The proposition is a paper-level argument; it is not
+formalised. In Lean (\lc{Higgsless/Defs.lean}):
+\begin{lean}
+def FlavorFree (fs : List Factor) (c : List SHyper) : Prop :=
+  (∀ h ∈ c, h.half = true) ∧ c.Nodup
+def nH2 (fs) (c) : Nat := lsum (c.map fun h => mulH h * hdim (gaugeOf fs) h)   -- 2 n_h
+def nV  (fs) : Nat := lsum (fs.map fun f => f.data.dimG)                        -- n_v
+def NoMoreHypers (fs) (c) : Prop := nH2 fs c ≤ 2 * nV fs
+\end{lean}
+An irreducible representation of $G$ is its list of highest weights, so $\SO8$ triality images
+count as different representations. The main theorems are derived from \lc{catalogue\_iff}, one
+family at a time (\lc{Targets/Higgsless.lean}):
+\begin{lean}
+theorem flavorFree_iff (hfs : ∀ f ∈ fs, f.Adm) (hconn : ChargeConnected fs c)
+    (hpos : 0 < fs.length) :
+    ((∀ h ∈ c, Valid (gaugeOf fs) h) ∧ Conformal (gaugeOf fs) c ∧ FlavorFree fs c) ↔
+      InFFCatalogue fs c
+theorem hl_candidates_iff ... :
+    (Valid ∧ Conformal ∧ FlavorFree ∧ NoMoreHypers) ↔ InHLCandidates fs c
+\end{lean}
+Both have no \lc{sorry} and use only the standard axioms.
+
+\subsection{The flavor-free catalogue}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}l p{8.2cm} p{3.4cm}@{}}
+\toprule
+family & flavor-free members & with $n_h\le n_v$ \\
+\midrule
+one factor & only $\USp4$ with $\half\,\mathbf{16}$ & yes ($8\le10$) \\
+rare & only R1, $\SU3\times\SU2$ with $\half(\mathbf8,\mathbf2)$ & yes ($8\le 11$) \\
+$\SU2$ world & $A_1$ class $\mathcal S$ on closed surfaces of genus $g\ge3$, in every frame; genus 2 has
+  an $\mathrm O(2)$ symmetry & all ($8(g-1)<9(g-1)$) \\
+loops & $\SO{2n+2}$--$\USp{2n}$ necklaces of length $\ge4$; $\SO8\times\USp6$ with
+  $\half(\mathbf 8_a,\mathbf6)\oplus\half(\mathbf8_b,\mathbf 6)$, $a\ne b$ & all \\
+sporadic & 128 of the 265 skeleta (kernel check) & 69 \\
+trunks & 63 families: ends drawn from 3 of the 5 exotic $\SO8$ ends and 19 of the 54 $\USp6$ ends &
+  every member beyond a threshold length \\
+ADE trees & infinite: all half-hypermultiplet edges, multiplicity-free local fills & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+The $n_h\le n_v$ column is a Lean theorem for the finite families (one factor, rare). For the
+others it comes from the exact census.
+
+\subsection{Certified Higgs branches}\label{sec:hlcert}
+A theory has a Higgs branch if there are
+\begin{itemize}[nosep]
+\item a point $Q$ of the F-flat locus, and
+\item a gauge-invariant polynomial $\mathcal O$, homogeneous of positive degree, with
+  $\mathcal O(Q)\ne0$.
+\end{itemize}
+Then $\mathcal O$ is a non-constant function on $\{F=0\}/\!\!/G_{\mathbb C}$; no geometrization
+assumption enters. In Lean this is \lc{HasHiggsWitness fs c}: the point has entries in
+$\mathbb Z[i]$, and the invariant is a natural family of functions on configurations over every
+commutative $\mathbb Z[i]$-algebra that is infinitesimally invariant and homogeneous. The F-terms
+are written with explicit matrices of each gauge factor on each hypermultiplet. These matrices are
+fixed for a list of representations (vectors, fundamentals, the spinors of $\SO7$, $\SO8$, $\SO9$,
+$\SO{11}$, $\SO{12}$, $\mathbf{14}'$ of $\USp6$, $\mathbf{16}$ of $\USp4$, $\mathbf{48}$ of
+$\USp8$, the adjoint of $\SU3$, $\mathbf 7$ of $G_2$); a
+certificate is required to vanish on every other hypermultiplet. A certificate is therefore
+always a genuine point of the Higgs branch.
+
+For orthosymplectic quivers the F-terms are $\sum qJq^T$ at an orthogonal node and $\sum q^Tq$ at
+a symplectic node, and the invariants used are traces of closed walks (\lc{wtrace\_gauge}). Three
+lemmas move certificates between theories:
+\begin{itemize}[nosep]
+\item \emph{subquiver} (\lc{Witness.ofEmb}): a certificate on a pattern extends by zero to every
+  quiver that contains the pattern with ranks at least as large;
+\item \emph{leaf replacement} (\lc{ExWitness.weaken}): the F-term of a subgroup $H\subset G$ is
+  the projection of that of $G$, so a certificate survives replacing a node $G$ by $H$, for
+  instance an $\SO7$ leaf by $G_2$;
+\item \emph{trunk insertion} (\lc{ExWitness.mx\_insert}): an $\SO8$--$\USp6$ edge carrying $q_0$
+  can be replaced by $\SO8\overset{q_0}-\USp6'\overset{iq_0}-\SO8'\overset{q_0}-\USp6$, so a
+  certificate at one trunk length gives one at every larger length.
+\end{itemize}
+Nodes whose gauge factor acts through a representation other than the vector or the fundamental
+($G_2$, $\SO7$ through the spinor, $\USp4$ through the $\mathbf5$, $\SO8$ with edges in different
+$\mathbf8$'s) are modelled as several copies of ordinary nodes whose F-terms are summed after
+projection.
+
+\subsection{The upper bound}\label{sec:hlupper}
+\begin{quote}
+\textbf{Theorem} (\lc{hl\_upper}, \texttt{Targets/HiggslessMixFin.lean}). Every admissible,
+charge-connected, conformal, flavor-free content with $n_h\le n_v$ is on the list
+\lc{InPaperList}, or has a certified Higgs branch.
+\end{quote}
+The list consists of (i) $\USp4$ with $\half\mathbf{16}$, (ii) $\SU3\times\SU2$ with
+$\half(\mathbf8,\mathbf2)$, (iii) the $E_7$ quiver, (iv) the $E_8$ quiver,\footnote{The $E_7$ and
+$E_8$ quivers were identified as Higgsless by Hongliang Jiang~\cite{Jiang}, whom we thank for
+communicating his results to us.} (v) the $D_n$ quivers,
+(vi) $\USp8[\SO6]$ with $\half\mathbf{48}$, the triality-twisted frames of (iii)--(v) and the
+$\SO5\cong\USp4$ dual frames of (v). The theorem has no hypothesis and uses the axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; every certificate is exact over
+$\mathbb Z[i]$ and checked by the kernel. The proof classifies the flavor-free contents by the
+shape of their extended graph and gives a certificate for every member outside the list. Some
+terminology:
+\begin{itemize}[nosep]
+\item the \emph{extended graph} is the quiver graph with one further leaf for each local
+  half-hypermultiplet;
+\item a \emph{placed} $\tilde D$ is a subgraph of the extended graph of shape $\tilde D$ on which
+  the $\tilde D$ certificate applies, so that the subquiver lemma gives a certificate for the whole
+  theory;
+\item the \emph{$c=6$ chains} are the chains $E_a-\USp6-(\SO8-\USp6)^L-E_b$ whose plateau has clean
+  label $6$, and their \emph{end gadgets} $E_a$, $E_b$ are the $19$ flavor-free $\USp6$ ends of
+  Appendix~\ref{app:ends}.
+\end{itemize}
+The cases are as follows.
+\begin{itemize}[nosep]
+\item \emph{The $\SU2$ world.} Every flavor-free member contains a trifundamental, and the closed
+  walk that traverses it twice has a non-zero trace on an explicit F-flat configuration
+  (\lc{s2\_hasWitness}).
+\item \emph{Cycles, valence $\ge4$, affine shapes.} Parametric certificates: every
+  $\SO m$--$\USp{m-2}$ loop, every node of valence at least $4$, the $\tilde D$ chains of every
+  length (the $\delta$ configuration), and $\tilde E_6$, $\tilde E_7$, $\tilde E_8$ at ranks
+  $2\delta$.
+\item \emph{Finite shapes $A_k$, $D_k$.} Along an arm the labels are concave. A label $\ge22$
+  forces a stretch of the arm to be the regular chain of (v) with two half-hypermultiplets
+  attached, hence a placed $\tilde D$. With labels
+  $\le21$ a finite automaton reads the arm; its accepting walks are a finite list of skeleta and
+  the $c=6$ chains $E_a-\USp6-(\SO8-\USp6)^L-E_b$ with $19$ end gadgets. A placed $\tilde D$ needs
+  the same $\mathbf8$ on both edges of an $\SO8$ only if the $\SO8$ is a path vertex; the
+  automaton flags a $\tilde D$ only along stretches without $\SO8$, so the classification holds in
+  every triality frame.
+\item \emph{Finite shapes $E_6$, $E_7$, $E_8$.} Exhaustive search.
+\item \emph{The $c=6$ chains.} Thirteen end gadgets have a certificate on the end alone. For the
+  others a flow runs through the trunk: the $\USp6$ moment map of the trunk block is conserved
+  up to sign, emitted at one end and absorbed at the other (Section~\ref{sec:hltriality}).
+\item \emph{The 86 finite-shape skeleta outside the parametric families.} One certificate each.
+  (This count is by shape of the extended graph, and is not the count of sporadic skeleta in the
+  table above.) Besides rank-one legs and
+  $\mathfrak{sl}_2$ gadgets (such as $\mathbf{12}=\mathbf2\otimes\mathbf6$ at an $\SO{12}$), they
+  use local half-hypermultiplets in $\half\mathbf{32}$ of $\SO{11}$ and $\SO{12}$,
+  $\half\mathbf{14}'$ of $\USp6$ and $\half\mathbf4$ of $\USp4$, one or two at a time.
+\end{itemize}
+
+\subsection{An \texorpdfstring{$\SO7$}{SO(7)}-spinor mechanism}\label{sec:hlspin}
+Couple $\SO7$ to $\USp{2m}$ through its spinor. Embedded in $\SO8$, $\mathbf{28}\to\mathbf{21}\oplus\mathbf7$,
+and the $\SO7$ F-terms remove only the $\mathbf{21}$ part of $\mu=qJq^T$. The operator
+$\operatorname{tr}\mu^2$ is therefore gauge invariant and equals $\operatorname{tr}\mu_{\mathbf
+7}^2$ on the F-flat locus. The $\mathbf 7$ consists of left multiplications by imaginary octonions,
+which square to multiples of the identity, so the operator can be non-zero only when
+$\operatorname{rank}\mu=8$, i.e.\ $m\ge4$. A signed permutation with $\mu=L_{e_1}$ realises this.
+The resulting $\USp{2m}$ moment map is cancelled by the rest of the quiver. Examples:
+\begin{itemize}[nosep]
+\item $\USp{10}[\SO7_s^2,\SO8[\SU2]]$, with $n_h=n_v=128$;
+\item $\USp{10}[\SO7_s,\SO8[\SU2]^2]$;
+\item a $D_n$-type family ending in $\USp8$--$\SO7_s$--$\SU2$.
+\end{itemize}
+For $m=3$ the mechanism does not apply. Every flavor-free theory with an edge
+$\half(\mathbf8_s,\mathbf6)$ is a chain $E_A-(\SO8-\USp6)^k-E_B$ with $E_A$ one of nine spinor
+ends of Appendix~\ref{app:ends}; these are among the $c=6$ chains of Section~\ref{sec:hlupper}.
+
+\subsection{Triality frames}\label{sec:hltriality}
+An $\SO8$ node may couple to its neighbours through different $\mathbf8$'s, and such a frame is
+not related to the uniform one by a relabelling. A configuration on two edges of an $\SO8$ is
+F-flat in every frame exactly when its $\mathfrak{so}(8)$ moment map has the same image in the
+three $\mathbf8$'s. The common equaliser $E$ of the three representations is two-dimensional, a
+Cartan subalgebra of $\mathfrak g_2$, spanned by two integral matrices $P$ and $R$; the element
+$xP+yR$ has spectrum $\pm i(\sqrt2y-x),\ \pm i(\sqrt2y+x),\ \pm2\sqrt2\,iy$. Two trunk blocks are
+used:
+\begin{itemize}[nosep]
+\item $M=P$, of rank $4$, absorbed by the spinor ends with a $\half\mathbf4$ or an $\SO4$ nearby;
+\item $M=P+R$, regular semisimple of rank $6$. At an end $\USp6+\half\mathbf6-\SO7-\USp4-\dots$
+  it is emitted with a regular nilpotent $J(Y^TY+\ell^T\ell)$ of $\mathfrak{sp}(6)$. At an end
+  $\USp6-\mathrm{Spin}(7)-\USp4-\dots$ the block is $D=iOY$ with $O\in\SO8$ chosen so that the
+  $\mathrm{Spin}(7)$ moment map is a nilpotent of type $[5,1,1]$: in the half-spin representation
+  in which $\mathrm{Spin}(7)$ fixes a vector $\varepsilon_0$ the moment map is the compression of
+  the flow to $\varepsilon_0^\perp$, and it is nilpotent of rank $4$ exactly when $\varepsilon_0$
+  lies in the image of the flow with prescribed norms in its three eigenplanes.
+\end{itemize}
+Since no element of $E$ off the line of $P$ is split over $\mathbb Q(i)$, the exact data for
+$P+R$ are obtained by Galois descent from $\mathbb Q(i,\sqrt2)$; the norm equations that occur are
+of the form $u^2+2v^2=T$.
+
+\subsection{The converse (partial results)}\label{sec:hlconverse}
+A theory is Higgsless if no certificate exists: every homogeneous invariant of positive degree
+vanishes on the F-flat locus, $\neg\,$\lc{HasHiggsWitness fs c}. This direction is formalized
+in part. The structure of the argument for the quivers (iii)--(v) is:
+\begin{itemize}[nosep]
+\item an F-flat point of the content is an F-flat configuration of the quiver: the content
+  F-terms are the pairings of the moment matrices with the spanning sets of the gauge factors,
+  which detect an antisymmetric, resp.\ symmetric, matrix (\lc{QModel.cvc\_flat});
+\item on the F-flat locus the F-terms are the relations of the preprojective algebra of the
+  Dynkin quiver~\cite{EE}. Kernel-checked certificates show that every path of length at least $17$
+  ($E_7$), $29$ ($E_8$) or $4M+2$ ($D_{M+2}$, every $M$) vanishes, so every closed-walk matrix is
+  nilpotent;
+\item a classical input, taken as a hypothesis (\lc{CvClassical}): for a quiver with its full
+  gauge group $\prod\SO{d_v}\times\prod\USp{d_v}$, a homogeneous invariant of positive degree
+  vanishes wherever every closed-walk matrix is nilpotent. It follows from the first fundamental
+  theorem for orthogonal and symplectic invariants~\cite{Weyl,LBP} and the passage from $\mathrm O$ to
+  $\mathrm{SO}$.
+\end{itemize}
+In this form the $E_7$ and $E_8$ theories are covered in every triality frame (\lc{cv\_E7\_noWitness}
+and \lc{cv\_E8\_noWitness}), and the $D_n$ family (v) in every uniform frame,
+for all $n$ (\lc{cv\_DnAll\_noWitness}). In (v) the $\SO4$ node is two $\SU2$ factors acting on
+$\mathbf4=(\mathbf2,\mathbf2)$, and an $\SO8$ node may act through the vector or a half-spinor;
+in both cases the gauge factor acts as the full orthogonal Lie algebra of its node, and the
+classical input is stated for quivers with such $\SO4$ nodes (\lc{CvClassical4}).
+
+Theory (ii) is not a quiver of this kind. Its half-hypermultiplet is a pair $(A,B)$ of traceless
+$3\times3$ matrices, the $\SU2$ doublet index labelling the pair, and the F-terms are
+$[A,B]=0$ and $\operatorname{tr}A^2=\operatorname{tr}AB=\operatorname{tr}B^2=0$
+(\lc{cvr\_flat}). By Cayley--Hamilton every $X=sA+tB$ then satisfies $X^3=\det X$, so $A^3$,
+$A^2B$, $AB^2$, $B^3$ are scalars $a,b,c,d$ with $ac=b^2$, $ad=bc$, $bd=c^2$: the binary cubic
+$\det(sA+tB)$ is a perfect cube. The classical input, taken as a hypothesis (\lc{CvPair}), is
+that a homogeneous $\mathrm{SL}(3)\times\mathrm{SL}(2)$-invariant of positive degree vanishes at
+such a pair: by Procesi's theorem~\cite{Procesi} the $\mathrm{SL}(3)$-invariants are polynomials in traces of
+words in $A$ and $B$, and the perfect cubes are the null cone of the binary cubics. From it (ii)
+has no certificate in either order of the factors (\lc{cv\_rare\_noWitness}).
+
+The theories (i), (vi), and the triality-twisted and $\SO5\cong\USp4$ dual frames of (v) enter the
+combined statement \lc{hl\_classification} (\texttt{Targets/HiggslessConverse.lean}) as named
+hypotheses. The $\mathbf{16}$ of $\USp4$ (the gamma-traceless vector-spinors in
+$\mathbf5\otimes\mathbf4$) and the $\mathbf{48}$ of $\USp8$ ($\Lambda^3_0\mathbb C^8$) have
+explicit kernel-checked models (\lc{vs16M}, \lc{lam48M}), so for (i) and (vi) the hypothesis is
+the absence of a Higgs branch itself. These two are not reduced to a classical theorem: (i) is
+established in \cite{HL} by a computer-algebra Hilbert series, and the argument there for (vi) is
+partial.
+
+\subsection{Relation to the companion paper \cite{HL}}
+The flavor-free list reproduces the candidates (i)--(vi) of \cite{HL} with their $n_h$ and $n_v$,
+the uniqueness of the $E_7$ and $E_8$ quivers, and the $D_n$ family. The formalization was carried
+out alongside the second version of \cite{HL}. The following points were found in the course of it
+and are incorporated there.
+\begin{itemize}[nosep]
+\item A spinor edge $\half(\mathbf8_s,2m)$ of $\SO7$ is dual to
+  $\half(\mathbf7,2m)\oplus\half(\mathbf1,2m)$ only for $m\le2$. For $m\ge4$ the theories have a
+  Higgs branch by the mechanism of Section~\ref{sec:hlspin}, and for $m=3$ they are $c=6$ chains.
+\item On a chain trunk with one $\mathrm{SO}$-type end and a single half-hypermultiplet at the
+  $\mathrm{USp}$-type end, the $\tilde D$ subgraph has no Higgs branch by itself when its leaves
+  are orthosymplectic: $\delta$ is not self-dual of the right type and $2\delta$ does not fit.
+  The theories have a Higgs branch nevertheless, through larger patterns.
+\item $G_2$ leaves are not an exception to the chain-trunk argument, by leaf replacement.
+\item $\SO8$ nodes whose edges use different $\mathbf8$'s are separate theories; each has a
+  certificate, or is a triality frame of (iii)--(v).
+\item The $\SO5\cong\USp4$ dual frames of (v), such as $\USp4[\SO4,\SO4,\SO5-\USp2-\SO3]$, are
+  flavor-free with $n_h\le n_v$ and belong to the list, like the triality frames.
+\item The flavor-free trees include families beyond a census by root label: families in which
+  the labels grow linearly or stay constant along an arm, with $\SO7$ edges of both kinds, the $c=6$ chains of unbounded length, and $E$-shaped
+  trees with a half-hypermultiplet at $\USp{2n}$, $n\ge11$. All have Higgs branches.
+\end{itemize}
+
+\section*{Acknowledgments}
+The Lean library was written by Claude, an AI system developed by Anthropic, working under the
+direction of the authors, and this note was drafted by Claude and revised by the authors. The
+contribution of Claude was essential: the formalization would not have been feasible for us
+without it. The correctness of the theorems rests on the Lean kernel, not on the AI system; the
+authors take responsibility for the statements and for their interpretation. This work is supported in part by NSF grant PHY-2513893 and by the Simons Foundation
+grant 681267 (Simons Investigator Award).
+
+\appendix
+%==================================================================================================
+% sec-appendix.tex
+%==================================================================================================
+\section{Notation for skeleta}\label{app:notation}
+A skeleton is written as a rooted tree $X[Y_1,\dots,Y_k]$: node $X$ with children $Y_i$. Every edge
+is a half-hypermultiplet in the defining representations at both ends (vector of $\mathrm{SO}$, fundamental
+of $\mathrm{USp}$ or $\mathrm{SU}$), unless it is marked:
+\begin{itemize}[nosep]
+\item \full$Y$: a full hypermultiplet in the bifundamental $\fund\otimes\fund$;
+\item \ptag{s}$Y$, \ptag{5}$Y$, \ptag{6}$Y$: the \emph{parent} uses its spinor ($\SO7$), its
+  $\mathbf 5$ ($\USp4=\SO5$) or its $\mathbf 6=\Lam$ ($\SU4=\SO6$);
+\item $Y_{\mathbf s}$, $Y_{\mathbf 3}$, $Y_{\mathbf 5}$, $Y_{\mathbf 6}$: the \emph{child} uses its
+  spinor, its adjoint ($\SU2=\SO3$), its $\mathbf 5$, or its $\mathbf 6$;
+\item $\SO4$: the virtual node $\SU2\times\SU2$ of a 3-gon $\half(\mathbf4,\mathbf2,\mathbf2)$ with
+  its parent $\USp4$.
+\end{itemize}
+A superscript $^{+r}$ is the residual budget, filled by local matter:
+\begin{itemize}[nosep]
+\item at $\SO N$: $r/4$ vectors (or spinors where allowed);
+\item at $\USp{2n}$: $r$ half-fundamentals (or $\Lam_0$ etc.);
+\item at $\SU N$: $r/2$ fundamentals.
+\end{itemize}
+In the sporadic table:
+\begin{itemize}[nosep]
+\item $M$ is the maximal clean label;
+\item $n$ is the number of simple factors (an $\SO4$ counts as two);
+\item $\#$ is the number of theories up to automorphisms, triality and local fills.
+\end{itemize}
+
+\section{The \texorpdfstring{$\USp6$}{USp(6)} trunk ends}\label{app:ends}
+\begin{center}
+\small
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{13cm}@{}}
+\toprule
+\# & $\USp6$ end tree (the edge to the trunk $\SO8$ is not shown) \\
+\midrule
+\endhead
+% ---- table rows from usp6_ends.tex
+1 & $\USp{6}$[\allowbreak \full$\SU{4}$[\allowbreak \full$\SU{2}$]] \\
+2 & $\USp{6}$[\allowbreak \full$\SU{4}$[\allowbreak \ptag{6}$\SU{2}$\res{2}]] \\
+3 & $\USp{6}$[\allowbreak \full$\SU{4}$\res{4}] \\
+4 & $\USp{6}$[\allowbreak \full$\USp{4}$] \\
+5 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$]] \\
+6 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1}]] \\
+7 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}]] \\
+8 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+9 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]]] \\
+10 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+11 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]] \\
+12 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]]] \\
+13 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+14 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]]] \\
+15 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]]] \\
+16 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]]] \\
+17 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+18 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]]] \\
+19 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+20 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]]] \\
+21 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\USp{4}$\res{4}]] \\
+22 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\USp{4}$\res{5}]] \\
+23 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}[\allowbreak \ptag{s}$\SU{2}$]] \\
+24 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}[\allowbreak $\SU{2}$\res{1}]] \\
+25 & $\USp{6}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{8}] \\
+26 & $\USp{6}$\res{1}[\allowbreak $\Gtwo$[\allowbreak $\SU{2}$\res{1}]] \\
+27 & $\USp{6}$\res{1}[\allowbreak $\Gtwo$\res{4}] \\
+28 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$]] \\
+29 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1}]] \\
+30 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}]] \\
+31 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+32 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]]] \\
+33 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+34 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]] \\
+35 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]]] \\
+36 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+37 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]]] \\
+38 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]]] \\
+39 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]]] \\
+40 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+41 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]]] \\
+42 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+43 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]]] \\
+44 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$\res{4}]] \\
+45 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{5}]] \\
+46 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$\res{4}[\allowbreak \ptag{s}$\SU{2}$]] \\
+47 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$\res{4}[\allowbreak $\SU{2}$\res{1}]] \\
+48 & $\USp{6}$\res{1}[\allowbreak $\SO{7}$\res{8}] \\
+49 & $\USp{6}$\res{2}[\allowbreak \full$\SU{3}$] \\
+50 & $\USp{6}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$[\allowbreak \full$\SU{2}$]] \\
+51 & $\USp{6}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$[\allowbreak \ptag{6}$\SU{2}$\res{2}]] \\
+52 & $\USp{6}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$\res{4}] \\
+53 & $\USp{6}$\res{3}[\allowbreak $\USp{4}_{\mathbf{5}}$] \\
+54 & $\USp{6}$\res{8} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{The 265 sporadic skeleta}\label{app:sporadic}
+Generated from \texttt{data/census/sporadic.json}, the same data as the Lean literal \lc{sporadic}.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}l r r r >{\raggedright\arraybackslash}p{12.4cm}@{}}
+\toprule
+id & $M$ & $n$ & $\#$ & skeleton \\
+\midrule
+\endhead
+% ---- table rows from sporadic_table.tex
+S001 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$] \\
+S002 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1}] \\
+S003 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S004 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]] \\
+S005 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S006 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}] \\
+S007 & 5 & 6 & 2 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]] \\
+S008 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]] \\
+S009 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]] \\
+S010 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S011 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S012 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]] \\
+S013 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S014 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}] \\
+S015 & 5 & 6 & 2 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]] \\
+S016 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]] \\
+S017 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]] \\
+S018 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S019 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S020 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]] \\
+S021 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S022 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}] \\
+S023 & 5 & 6 & 2 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]] \\
+S024 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]] \\
+S025 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]] \\
+S026 & 5 & 6 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S027 & 5 & 6 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S028 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]] \\
+S029 & 5 & 6 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S030 & 5 & 6 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}] \\
+S031 & 5 & 6 & 2 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]] \\
+S032 & 5 & 6 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]] \\
+S033 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]] \\
+S034 & 5 & 6 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S035 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S036 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S037 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S038 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S039 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S040 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S041 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S042 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S043 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S044 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S045 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S046 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S047 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S048 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S049 & 5 & 7 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S050 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S051 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S052 & 5 & 8 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S053 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S054 & 5 & 7 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S055 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S056 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S057 & 5 & 8 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S058 & 5 & 8 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S059 & 5 & 9 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S060 & 5 & 9 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S061 & 5 & 10 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S062 & 5 & 9 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S063 & 5 & 9 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S064 & 5 & 9 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S065 & 5 & 9 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]] \\
+S066 & 5 & 10 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]] \\
+S067 & 5 & 9 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]] \\
+S068 & 5 & 9 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S069 & 5 & 10 & 1 & $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S070 & 5 & 10 & 1 & $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]],\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]] \\
+S071 & 6 & 6 & 18 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$\res{4}] \\
+S072 & 6 & 6 & 20 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$],\allowbreak $\USp{4}$\res{4}] \\
+S073 & 6 & 7 & 20 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$\res{4}] \\
+S074 & 6 & 6 & 20 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}],\allowbreak $\USp{4}$\res{4}] \\
+S075 & 6 & 6 & 12 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$] \\
+S076 & 6 & 6 & 16 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S077 & 6 & 7 & 16 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S078 & 6 & 6 & 16 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S079 & 6 & 7 & 7 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$] \\
+S080 & 6 & 7 & 9 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S081 & 6 & 8 & 9 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S082 & 6 & 7 & 9 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S083 & 6 & 7 & 8 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S084 & 6 & 8 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S085 & 6 & 7 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S086 & 6 & 9 & 8 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S087 & 6 & 8 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S088 & 6 & 7 & 20 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$\res{4}] \\
+S089 & 6 & 7 & 8 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S090 & 6 & 7 & 16 & $\SO{8}$\res{4}[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S091 & 6 & 8 & 9 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S092 & 6 & 8 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S093 & 6 & 9 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S094 & 6 & 8 & 10 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S095 & 6 & 8 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S096 & 6 & 9 & 5 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S097 & 6 & 8 & 5 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S098 & 6 & 10 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S099 & 6 & 9 & 5 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S100 & 6 & 8 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S101 & 6 & 9 & 8 & $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$,\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S102 & 6 & 9 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]] \\
+S103 & 6 & 10 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]] \\
+S104 & 6 & 9 & 4 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]] \\
+S105 & 6 & 10 & 3 & $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]],\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]] \\
+S106 & 9 & 6 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$]] \\
+S107 & 9 & 8 & 4 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S108 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak \ptag{s}$\SU{2}$]]]]] \\
+S109 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$,\allowbreak $\SU{2}$\res{1}]]]]] \\
+S110 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \full$\SU{2}$]]]]]] \\
+S111 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak $\SO{4}$]]]]]] \\
+S112 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S113 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1},\allowbreak $\SU{2}$\res{1}]]]]] \\
+S114 & 9 & 10 & 2 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$\res{4}]]]]]] \\
+S115 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \full$\SU{2}$]]]]]] \\
+S116 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak $\SO{4}$]]]]]] \\
+S117 & 9 & 10 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S118 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S119 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \full$\SU{2}$]]]]]]] \\
+S120 & 9 & 12 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak $\SO{4}$]]]]]]] \\
+S121 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]]] \\
+S122 & 9 & 11 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$\res{1}[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S123 & 9 & 12 & 1 & $\SO{11}$[\allowbreak $\USp{4}$\res{1},\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$],\allowbreak $\USp{8}$[\allowbreak $\SO{9}$[\allowbreak $\USp{6}$[\allowbreak $\SO{7}$[\allowbreak $\USp{4}$[\allowbreak $\USp{4}_{\mathbf{5}}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]]] \\
+S124 & 10 & 6 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$] \\
+S125 & 10 & 6 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak \full$\SU{4}$]] \\
+S126 & 10 & 6 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}]] \\
+S127 & 10 & 6 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{8}]] \\
+S128 & 10 & 6 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$\res{1}[\allowbreak $\Gtwo$]] \\
+S129 & 10 & 6 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$\res{4}]] \\
+S130 & 10 & 6 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$]] \\
+S131 & 10 & 7 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S132 & 10 & 7 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S133 & 10 & 7 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S134 & 10 & 7 & 5 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S135 & 10 & 7 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S136 & 10 & 7 & 1 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S137 & 10 & 8 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S138 & 10 & 8 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]] \\
+S139 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]] \\
+S140 & 10 & 8 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+S141 & 10 & 8 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak \full$\SU{4}$]] \\
+S142 & 10 & 8 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}]] \\
+S143 & 10 & 8 & 16 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{8}]] \\
+S144 & 10 & 8 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\Gtwo$]] \\
+S145 & 10 & 8 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$\res{4}]] \\
+S146 & 10 & 8 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$]] \\
+S147 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]] \\
+S148 & 10 & 9 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S149 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S150 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S151 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S152 & 10 & 9 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S153 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S154 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S155 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S156 & 10 & 9 & 16 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S157 & 10 & 9 & 20 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S158 & 10 & 9 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S159 & 10 & 9 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S160 & 10 & 9 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S161 & 10 & 9 & 10 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S162 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S163 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S164 & 10 & 10 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S165 & 10 & 10 & 10 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S166 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S167 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S168 & 10 & 9 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S169 & 10 & 9 & 10 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S170 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S171 & 10 & 9 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S172 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S173 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S174 & 10 & 10 & 10 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S175 & 10 & 10 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S176 & 10 & 11 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S177 & 10 & 10 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S178 & 10 & 10 & 3 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]] \\
+S179 & 10 & 11 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]] \\
+S180 & 10 & 10 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]] \\
+S181 & 10 & 12 & 3 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]] \\
+S182 & 10 & 11 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+S183 & 10 & 10 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]] \\
+S184 & 10 & 10 & 10 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]] \\
+S185 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]] \\
+S186 & 10 & 10 & 2 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]] \\
+S187 & 10 & 10 & 3 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+S188 & 10 & 11 & 8 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]] \\
+S189 & 10 & 11 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]] \\
+S190 & 10 & 12 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]] \\
+S191 & 10 & 11 & 4 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]] \\
+S192 & 10 & 12 & 3 & $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]],\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]] \\
+S193 & 14 & 6 & 1 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$]] \\
+S194 & 14 & 6 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}]] \\
+S195 & 14 & 6 & 1 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$]] \\
+S196 & 14 & 7 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]]] \\
+S197 & 14 & 8 & 1 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$]]] \\
+S198 & 14 & 8 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$]]] \\
+S199 & 14 & 8 & 1 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$]]] \\
+S200 & 14 & 9 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$]]] \\
+S201 & 14 & 9 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak \full$\SU{4}$]]]] \\
+S202 & 14 & 9 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}]]]] \\
+S203 & 14 & 9 & 8 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{8}]]]] \\
+S204 & 14 & 9 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\Gtwo$]]]] \\
+S205 & 14 & 9 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$\res{4}]]]] \\
+S206 & 14 & 9 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$]]]] \\
+S207 & 14 & 9 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$\res{1}[\allowbreak $\SO{11}$[\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$]]]] \\
+S208 & 14 & 10 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]]]] \\
+S209 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]]]] \\
+S210 & 14 & 11 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]]]] \\
+S211 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S212 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]]]] \\
+S213 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]]]] \\
+S214 & 14 & 10 & 8 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]]]] \\
+S215 & 14 & 10 & 10 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]]]] \\
+S216 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]]]] \\
+S217 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]]]] \\
+S218 & 14 & 10 & 8 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]]]] \\
+S219 & 14 & 10 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]]]] \\
+S220 & 14 & 11 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]]]] \\
+S221 & 14 & 10 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S222 & 14 & 10 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]]]] \\
+S223 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]]]] \\
+S224 & 14 & 11 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]]]] \\
+S225 & 14 & 10 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S226 & 14 & 11 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S227 & 14 & 11 & 8 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]]]] \\
+S228 & 14 & 11 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]]]] \\
+S229 & 14 & 12 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]]]] \\
+S230 & 14 & 11 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]] \\
+S231 & 14 & 11 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S232 & 14 & 11 & 2 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S233 & 14 & 12 & 4 & $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]],\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]] \\
+S234 & 18 & 6 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{8}$,\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$]] \\
+S235 & 18 & 8 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{6}$,\allowbreak $\USp{6}$]]] \\
+S236 & 18 & 10 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$,\allowbreak $\USp{4}$]]]]] \\
+S237 & 18 & 10 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak \full$\SU{4}$]]]]]] \\
+S238 & 18 & 10 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$\res{4}]]]]]] \\
+S239 & 18 & 10 & 4 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{8}]]]]]] \\
+S240 & 18 & 10 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\Gtwo$]]]]]] \\
+S241 & 18 & 10 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$\res{4}]]]]]] \\
+S242 & 18 & 10 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{2}[\allowbreak $\SU{4}_{\mathbf{6}}$]]]]]] \\
+S243 & 18 & 10 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$\res{1}[\allowbreak $\SO{11}$[\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$]]]]]] \\
+S244 & 18 & 11 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak \ptag{s}$\SU{2}$]]]]]]] \\
+S245 & 18 & 11 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{7}_{\mathbf{s}}$[\allowbreak $\SU{2}$\res{1}]]]]]]] \\
+S246 & 18 & 11 & 4 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$\res{4}]]]]]]] \\
+S247 & 18 & 11 & 5 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$\res{4}[\allowbreak $\SU{2}$]]]]]]] \\
+S248 & 18 & 11 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak \ptag{s}$\SU{2}$]]]]]]] \\
+S249 & 18 & 11 & 1 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$\res{1}[\allowbreak $\SO{7}$[\allowbreak $\SU{2}$\res{1}]]]]]]] \\
+S250 & 18 & 12 & 4 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$,\allowbreak $\SU{2}$]]]]]]] \\
+S251 & 18 & 12 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \full$\SU{2}$]]]]]]]] \\
+S252 & 18 & 13 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak $\SO{4}$]]]]]]]] \\
+S253 & 18 & 12 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$\res{3}]]]]]]]] \\
+S254 & 18 & 13 & 2 & $\SO{20}$[\allowbreak $\USp{8}$,\allowbreak $\USp{12}$[\allowbreak $\SO{8}$],\allowbreak $\USp{16}$[\allowbreak $\SO{16}$[\allowbreak $\USp{12}$[\allowbreak $\SO{12}$[\allowbreak $\USp{8}$[\allowbreak $\SO{8}$[\allowbreak $\USp{4}$[\allowbreak \ptag{5}$\SU{2}$[\allowbreak $\SU{2}_{\mathbf{3}}$]]]]]]]]] \\
+S255 & 21 & 10 & 1 & $\SO{23}$[\allowbreak $\USp{10}$\res{1},\allowbreak $\USp{14}$[\allowbreak $\SO{9}$],\allowbreak $\USp{18}$[\allowbreak $\SO{17}$[\allowbreak $\USp{12}$[\allowbreak $\SO{11}$[\allowbreak $\USp{6}$[\allowbreak $\USp{4}_{\mathbf{5}}$]]]]]] \\
+S256 & 22 & 9 & 1 & $\SO{24}$[\allowbreak $\USp{10}$,\allowbreak $\USp{16}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$]],\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$]]]] \\
+S257 & 22 & 9 & 2 & $\SO{24}$[\allowbreak $\USp{10}$,\allowbreak $\USp{16}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$]],\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}]]]] \\
+S258 & 22 & 9 & 1 & $\SO{24}$[\allowbreak $\USp{10}$,\allowbreak $\USp{16}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$]],\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$]]]] \\
+S259 & 22 & 10 & 2 & $\SO{24}$[\allowbreak $\USp{10}$,\allowbreak $\USp{16}$[\allowbreak $\SO{12}$[\allowbreak $\USp{4}$]],\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]]]]] \\
+S260 & 30 & 9 & 1 & $\SO{32}$[\allowbreak $\USp{14}$,\allowbreak $\USp{22}$[\allowbreak $\SO{16}$[\allowbreak $\USp{6}$]],\allowbreak $\USp{24}$[\allowbreak $\SO{20}$[\allowbreak $\USp{12}$[\allowbreak $\SO{8}$]]]] \\
+S261 & 30 & 10 & 1 & $\SO{32}$[\allowbreak $\USp{14}$,\allowbreak $\USp{20}$[\allowbreak $\SO{12}$],\allowbreak $\USp{26}$[\allowbreak $\SO{24}$[\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{7}_{\mathbf{s}}$]]]]]] \\
+S262 & 30 & 10 & 2 & $\SO{32}$[\allowbreak $\USp{14}$,\allowbreak $\USp{20}$[\allowbreak $\SO{12}$],\allowbreak $\USp{26}$[\allowbreak $\SO{24}$[\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{8}$\res{4}]]]]]] \\
+S263 & 30 & 10 & 1 & $\SO{32}$[\allowbreak $\USp{14}$,\allowbreak $\USp{20}$[\allowbreak $\SO{12}$],\allowbreak $\USp{26}$[\allowbreak $\SO{24}$[\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$\res{1}[\allowbreak $\SO{7}$]]]]]] \\
+S264 & 30 & 11 & 2 & $\SO{32}$[\allowbreak $\USp{14}$,\allowbreak $\USp{20}$[\allowbreak $\SO{12}$],\allowbreak $\USp{26}$[\allowbreak $\SO{24}$[\allowbreak $\USp{18}$[\allowbreak $\SO{16}$[\allowbreak $\USp{10}$[\allowbreak $\SO{8}$[\allowbreak $\SU{2}$]]]]]]] \\
+S265 & 42 & 10 & 1 & $\SO{44}$[\allowbreak $\USp{20}$,\allowbreak $\USp{28}$[\allowbreak $\SO{16}$],\allowbreak $\USp{36}$[\allowbreak $\SO{32}$[\allowbreak $\USp{24}$[\allowbreak $\SO{20}$[\allowbreak $\USp{12}$[\allowbreak $\SO{8}$]]]]]] \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{BT} L.~Bhardwaj and Y.~Tachikawa, \emph{Classification of 4d $\mathcal N=2$ gauge theories},
+JHEP 12 (2013) 100, \href{https://arxiv.org/abs/1309.5160}{arXiv:1309.5160}.
+\bibitem{Gaiotto} D.~Gaiotto, \emph{$\mathcal N=2$ dualities}, JHEP 08 (2012) 034,
+\href{https://arxiv.org/abs/0904.2715}{arXiv:0904.2715}.
+\bibitem{HL} S.~Chen, A.~Deb and L.~Rastelli, \emph{Higgsless Lagrangian SCFTs and strongly finite VOAs},
+\href{https://arxiv.org/abs/2607.08813}{arXiv:2607.08813} (version~2).
+\bibitem{Kac} V.~G.~Kac, \emph{Infinite dimensional Lie algebras}, 3rd ed., Cambridge University Press (1990), Ch.~4.
+\bibitem{BLLPRV} C.~Beem, M.~Lemos, P.~Liendo, W.~Peelaers, L.~Rastelli and B.~C.~van~Rees,
+\emph{Infinite chiral symmetry in four dimensions}, Commun.\ Math.\ Phys.\ 336 (2015) 1359,
+\href{https://arxiv.org/abs/1312.5344}{arXiv:1312.5344}.
+\bibitem{BR} C.~Beem and L.~Rastelli, \emph{Vertex operator algebras, Higgs branches, and modular
+differential equations}, JHEP 08 (2018) 114, \href{https://arxiv.org/abs/1707.07679}{arXiv:1707.07679}.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+language}, in Automated Deduction -- CADE 28, Lecture Notes in Computer Science 12699, Springer (2021).
+\bibitem{MFK} D.~Mumford, J.~Fogarty and F.~Kirwan, \emph{Geometric invariant theory}, 3rd ed.,
+Springer (1994).
+\bibitem{Kempf} G.~R.~Kempf, \emph{Instability in invariant theory}, Ann.\ of Math.\ 108 (1978) 299.
+\bibitem{Jiang} H.~Jiang, to appear.
+\bibitem{EE} P.~Etingof and C.-H.~Eu, \emph{Hochschild and cyclic homology of preprojective algebras
+of ADE quivers}, Mosc.\ Math.\ J.\ 7 (2007) 601, \href{https://arxiv.org/abs/math/0609006}{arXiv:math/0609006}.
+\bibitem{Weyl} H.~Weyl, \emph{The classical groups: their invariants and representations}, Princeton
+University Press (1939).
+\bibitem{LBP} L.~Le~Bruyn and C.~Procesi, \emph{Semisimple representations of quivers}, Trans.\ Amer.\
+Math.\ Soc.\ 317 (1990) 585.
+\bibitem{Procesi} C.~Procesi, \emph{The invariant theory of $n\times n$ matrices}, Adv.\ Math.\ 19
+(1976) 306.
+\end{thebibliography}
+
+\end{document}

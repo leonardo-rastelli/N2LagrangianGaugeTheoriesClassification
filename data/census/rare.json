@@ -1,0 +1,9 @@
+[
+ {"id": "R1", "factors": ["SU(3)", "SU(2)"], "hypers": ["1/2 (8,2)"],
+  "lean": "Semisimple/FinalComp.lean: su3_su2_connected"},
+ {"id": "R2", "factors": ["G2", "SU(4)"], "hypers": ["(7,4)", "(1,4)"],
+  "lean": "Semisimple/FinalComp.lean: g2_su4_connected"},
+ {"id": "R3", "factors": ["SO(9)", "USp(6)"], "hypers": ["1/2 (16,6)", "(9,1)"],
+  "lean": "Semisimple/FinalComp.lean: so9_usp6_connected",
+  "note": "[BT] 4.1 has a half-hyper of USp(6) instead of the SO(9) vector; that is not conformal"}
+]

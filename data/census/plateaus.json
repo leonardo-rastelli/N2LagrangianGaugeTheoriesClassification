@@ -1,0 +1,6274 @@
+{
+ "1": {
+  "trunk_vertex_types": [],
+  "ends": [],
+  "exotic_ends_total": 0
+ },
+ "2": {
+  "trunk_vertex_types": [
+   [
+    "SU(2)",
+    "SU(2)",
+    "SU(2)",
+    0
+   ],
+   [
+    "SU(2)",
+    "SU(2)",
+    "SU(2)",
+    1
+   ],
+   [
+    "SU(2)",
+    "SU(2)",
+    "SU(2)",
+    2
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(2)",
+    "end_vertex": "SU(2)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(2)",
+    "end_vertex": "SU(2)",
+    "edge_irreps": [
+     "F",
+     "adj"
+    ],
+    "half": true,
+    "counts": {
+     "A": 0,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "3": {
+  "trunk_vertex_types": [
+   [
+    "SU(3)",
+    "SU(3)",
+    "SU(3)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(3)",
+    "end_vertex": "SU(3)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "4": {
+  "trunk_vertex_types": [
+   [
+    "SU(4)",
+    "SU(4)",
+    "SU(4)",
+    0
+   ],
+   [
+    "SU(4)",
+    "SU(4)",
+    "USp(4)",
+    0
+   ],
+   [
+    "SU(4)",
+    "SU(4)",
+    "USp(4)",
+    0
+   ],
+   [
+    "USp(4)",
+    "SU(4)",
+    "USp(4)",
+    0
+   ],
+   [
+    "USp(4)",
+    "SU(4)",
+    "USp(4)",
+    0
+   ],
+   [
+    "USp(4)",
+    "SU(4)",
+    "USp(4)",
+    0
+   ],
+   [
+    "SU(4)",
+    "USp(4)",
+    "SU(4)",
+    0
+   ],
+   [
+    "SU(4)",
+    "USp(4)",
+    "USp(4)",
+    1
+   ],
+   [
+    "USp(4)",
+    "USp(4)",
+    "USp(4)",
+    2
+   ],
+   [
+    "USp(4)",
+    "USp(4)",
+    "G2",
+    0
+   ],
+   [
+    "USp(4)",
+    "G2",
+    "USp(4)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(4)",
+    "end_vertex": "SU(4)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 5,
+     "D": 3,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(4)",
+    "end_vertex": "USp(4)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 5,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(4)",
+    "end_vertex": "USp(4)",
+    "edge_irreps": [
+     "L2",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 12,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(4)",
+    "end_vertex": "SU(4)",
+    "edge_irreps": [
+     "F",
+     "L2"
+    ],
+    "half": true,
+    "counts": {
+     "A": 5,
+     "D": 3,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(4)",
+    "end_vertex": "USp(4)",
+    "edge_irreps": [
+     "F",
+     "L2"
+    ],
+    "half": true,
+    "counts": {
+     "A": 0,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(4)",
+    "end_vertex": "G2",
+    "edge_irreps": [
+     "F",
+     "7"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "G2",
+    "end_vertex": "USp(4)",
+    "edge_irreps": [
+     "7",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 10,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "5": {
+  "trunk_vertex_types": [
+   [
+    "SU(5)",
+    "SU(5)",
+    "SU(5)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(5)",
+    "end_vertex": "SU(5)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 8,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "6": {
+  "trunk_vertex_types": [
+   [
+    "SU(6)",
+    "SU(6)",
+    "SU(6)",
+    0
+   ],
+   [
+    "SU(6)",
+    "SU(6)",
+    "USp(6)",
+    0
+   ],
+   [
+    "USp(6)",
+    "SU(6)",
+    "USp(6)",
+    0
+   ],
+   [
+    "SO(8)",
+    "USp(6)",
+    "SO(8)",
+    0
+   ],
+   [
+    "USp(6)",
+    "SO(8)",
+    "USp(6)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(6)",
+    "end_vertex": "SU(6)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 14,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(6)",
+    "end_vertex": "USp(6)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(6)",
+    "end_vertex": "SO(8)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 7,
+     "D": 2,
+     "X": 5
+    },
+    "exotic": [
+     "SO(8)[SU(2),USp(4)[SU(2)[SU(2){adj}]]]",
+     "SO(8)[SU(2),USp(4)[SO(4)]]",
+     "SO(8)[SU(2),USp(4)[SU(2)+3]]",
+     "SO(8)[SU(2),USp(4)[SU(2)]]",
+     "SO(8)[SU(2),SU(2),SU(2)]"
+    ]
+   },
+   {
+    "trunk_vertex": "SO(8)",
+    "end_vertex": "USp(6)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 48,
+     "D": 6,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 5
+ },
+ "7": {
+  "trunk_vertex_types": [
+   [
+    "SU(7)",
+    "SU(7)",
+    "SU(7)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(7)",
+    "end_vertex": "SU(7)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 19,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "8": {
+  "trunk_vertex_types": [
+   [
+    "SU(8)",
+    "SU(8)",
+    "SU(8)",
+    0
+   ],
+   [
+    "SU(8)",
+    "SU(8)",
+    "USp(8)",
+    0
+   ],
+   [
+    "USp(8)",
+    "SU(8)",
+    "USp(8)",
+    0
+   ],
+   [
+    "SO(10)",
+    "USp(8)",
+    "SO(10)",
+    0
+   ],
+   [
+    "USp(8)",
+    "SO(10)",
+    "USp(8)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(8)",
+    "end_vertex": "SU(8)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 29,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(8)",
+    "end_vertex": "USp(8)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(8)",
+    "end_vertex": "SO(10)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 8,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(10)",
+    "end_vertex": "USp(8)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 46,
+     "D": 4,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "9": {
+  "trunk_vertex_types": [
+   [
+    "SU(9)",
+    "SU(9)",
+    "SU(9)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(9)",
+    "end_vertex": "SU(9)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 38,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "10": {
+  "trunk_vertex_types": [
+   [
+    "SU(10)",
+    "SU(10)",
+    "SU(10)",
+    0
+   ],
+   [
+    "SU(10)",
+    "SU(10)",
+    "USp(10)",
+    0
+   ],
+   [
+    "USp(10)",
+    "SU(10)",
+    "USp(10)",
+    0
+   ],
+   [
+    "SO(12)",
+    "USp(10)",
+    "SO(12)",
+    0
+   ],
+   [
+    "USp(10)",
+    "SO(12)",
+    "USp(10)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(10)",
+    "end_vertex": "SU(10)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 54,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(10)",
+    "end_vertex": "USp(10)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(10)",
+    "end_vertex": "SO(12)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 20,
+     "D": 3,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(12)",
+    "end_vertex": "USp(10)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 66,
+     "D": 5,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "11": {
+  "trunk_vertex_types": [
+   [
+    "SU(11)",
+    "SU(11)",
+    "SU(11)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(11)",
+    "end_vertex": "SU(11)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 69,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "12": {
+  "trunk_vertex_types": [
+   [
+    "SU(12)",
+    "SU(12)",
+    "SU(12)",
+    0
+   ],
+   [
+    "SU(12)",
+    "SU(12)",
+    "USp(12)",
+    0
+   ],
+   [
+    "USp(12)",
+    "SU(12)",
+    "USp(12)",
+    0
+   ],
+   [
+    "SO(14)",
+    "USp(12)",
+    "SO(14)",
+    0
+   ],
+   [
+    "USp(12)",
+    "SO(14)",
+    "USp(12)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(12)",
+    "end_vertex": "SU(12)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 95,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(12)",
+    "end_vertex": "USp(12)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(12)",
+    "end_vertex": "SO(14)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 20,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(14)",
+    "end_vertex": "USp(12)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 104,
+     "D": 7,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "13": {
+  "trunk_vertex_types": [
+   [
+    "SU(13)",
+    "SU(13)",
+    "SU(13)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(13)",
+    "end_vertex": "SU(13)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 120,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "14": {
+  "trunk_vertex_types": [
+   [
+    "SU(14)",
+    "SU(14)",
+    "SU(14)",
+    0
+   ],
+   [
+    "SU(14)",
+    "SU(14)",
+    "USp(14)",
+    0
+   ],
+   [
+    "USp(14)",
+    "SU(14)",
+    "USp(14)",
+    0
+   ],
+   [
+    "SO(16)",
+    "USp(14)",
+    "SO(16)",
+    0
+   ],
+   [
+    "USp(14)",
+    "SO(16)",
+    "USp(14)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(14)",
+    "end_vertex": "SU(14)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 160,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(14)",
+    "end_vertex": "USp(14)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(14)",
+    "end_vertex": "SO(16)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 38,
+     "D": 4,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(16)",
+    "end_vertex": "USp(14)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 151,
+     "D": 8,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "15": {
+  "trunk_vertex_types": [
+   [
+    "SU(15)",
+    "SU(15)",
+    "SU(15)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(15)",
+    "end_vertex": "SU(15)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 202,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "16": {
+  "trunk_vertex_types": [
+   [
+    "SU(16)",
+    "SU(16)",
+    "SU(16)",
+    0
+   ],
+   [
+    "SU(16)",
+    "SU(16)",
+    "USp(16)",
+    0
+   ],
+   [
+    "USp(16)",
+    "SU(16)",
+    "USp(16)",
+    0
+   ],
+   [
+    "SO(18)",
+    "USp(16)",
+    "SO(18)",
+    0
+   ],
+   [
+    "USp(16)",
+    "SO(18)",
+    "USp(16)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(16)",
+    "end_vertex": "SU(16)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 264,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(16)",
+    "end_vertex": "USp(16)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(16)",
+    "end_vertex": "SO(18)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 45,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(18)",
+    "end_vertex": "USp(16)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 224,
+     "D": 11,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "17": {
+  "trunk_vertex_types": [
+   [
+    "SU(17)",
+    "SU(17)",
+    "SU(17)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(17)",
+    "end_vertex": "SU(17)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 331,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "18": {
+  "trunk_vertex_types": [
+   [
+    "SU(18)",
+    "SU(18)",
+    "SU(18)",
+    0
+   ],
+   [
+    "SU(18)",
+    "SU(18)",
+    "USp(18)",
+    0
+   ],
+   [
+    "USp(18)",
+    "SU(18)",
+    "USp(18)",
+    0
+   ],
+   [
+    "SO(20)",
+    "USp(18)",
+    "SO(20)",
+    0
+   ],
+   [
+    "USp(18)",
+    "SO(20)",
+    "USp(18)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(18)",
+    "end_vertex": "SU(18)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 427,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(18)",
+    "end_vertex": "USp(18)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(18)",
+    "end_vertex": "SO(20)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 73,
+     "D": 5,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(20)",
+    "end_vertex": "USp(18)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 322,
+     "D": 12,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "19": {
+  "trunk_vertex_types": [
+   [
+    "SU(19)",
+    "SU(19)",
+    "SU(19)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(19)",
+    "end_vertex": "SU(19)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 533,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "20": {
+  "trunk_vertex_types": [
+   [
+    "SU(20)",
+    "SU(20)",
+    "SU(20)",
+    0
+   ],
+   [
+    "SU(20)",
+    "SU(20)",
+    "USp(20)",
+    0
+   ],
+   [
+    "USp(20)",
+    "SU(20)",
+    "USp(20)",
+    0
+   ],
+   [
+    "SO(22)",
+    "USp(20)",
+    "SO(22)",
+    0
+   ],
+   [
+    "USp(20)",
+    "SO(22)",
+    "USp(20)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(20)",
+    "end_vertex": "SU(20)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 679,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(20)",
+    "end_vertex": "USp(20)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(20)",
+    "end_vertex": "SO(22)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 93,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(22)",
+    "end_vertex": "USp(20)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 468,
+     "D": 16,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "21": {
+  "trunk_vertex_types": [
+   [
+    "SU(21)",
+    "SU(21)",
+    "SU(21)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(21)",
+    "end_vertex": "SU(21)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 845,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "22": {
+  "trunk_vertex_types": [
+   [
+    "SU(22)",
+    "SU(22)",
+    "SU(22)",
+    0
+   ],
+   [
+    "SU(22)",
+    "SU(22)",
+    "USp(22)",
+    0
+   ],
+   [
+    "USp(22)",
+    "SU(22)",
+    "USp(22)",
+    0
+   ],
+   [
+    "SO(24)",
+    "USp(22)",
+    "SO(24)",
+    0
+   ],
+   [
+    "USp(22)",
+    "SO(24)",
+    "USp(22)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(22)",
+    "end_vertex": "SU(22)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1065,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(22)",
+    "end_vertex": "USp(22)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(22)",
+    "end_vertex": "SO(24)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 143,
+     "D": 6,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(24)",
+    "end_vertex": "USp(22)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 663,
+     "D": 17,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "23": {
+  "trunk_vertex_types": [
+   [
+    "SU(23)",
+    "SU(23)",
+    "SU(23)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(23)",
+    "end_vertex": "SU(23)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1319,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "24": {
+  "trunk_vertex_types": [
+   [
+    "SU(24)",
+    "SU(24)",
+    "SU(24)",
+    0
+   ],
+   [
+    "SU(24)",
+    "SU(24)",
+    "USp(24)",
+    0
+   ],
+   [
+    "USp(24)",
+    "SU(24)",
+    "USp(24)",
+    0
+   ],
+   [
+    "SO(26)",
+    "USp(24)",
+    "SO(26)",
+    0
+   ],
+   [
+    "USp(24)",
+    "SO(26)",
+    "USp(24)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(24)",
+    "end_vertex": "SU(24)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1650,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(24)",
+    "end_vertex": "USp(24)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(24)",
+    "end_vertex": "SO(26)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 185,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(26)",
+    "end_vertex": "USp(24)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 947,
+     "D": 22,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "25": {
+  "trunk_vertex_types": [
+   [
+    "SU(25)",
+    "SU(25)",
+    "SU(25)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(25)",
+    "end_vertex": "SU(25)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2034,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "26": {
+  "trunk_vertex_types": [
+   [
+    "SU(26)",
+    "SU(26)",
+    "SU(26)",
+    0
+   ],
+   [
+    "SU(26)",
+    "SU(26)",
+    "USp(26)",
+    0
+   ],
+   [
+    "USp(26)",
+    "SU(26)",
+    "USp(26)",
+    0
+   ],
+   [
+    "SO(28)",
+    "USp(26)",
+    "SO(28)",
+    0
+   ],
+   [
+    "USp(26)",
+    "SO(28)",
+    "USp(26)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(26)",
+    "end_vertex": "SU(26)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2524,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(26)",
+    "end_vertex": "USp(26)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(26)",
+    "end_vertex": "SO(28)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 272,
+     "D": 7,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(28)",
+    "end_vertex": "USp(26)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1328,
+     "D": 23,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "27": {
+  "trunk_vertex_types": [
+   [
+    "SU(27)",
+    "SU(27)",
+    "SU(27)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(27)",
+    "end_vertex": "SU(27)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 3099,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "28": {
+  "trunk_vertex_types": [
+   [
+    "SU(28)",
+    "SU(28)",
+    "SU(28)",
+    0
+   ],
+   [
+    "SU(28)",
+    "SU(28)",
+    "USp(28)",
+    0
+   ],
+   [
+    "USp(28)",
+    "SU(28)",
+    "USp(28)",
+    0
+   ],
+   [
+    "SO(30)",
+    "USp(28)",
+    "SO(30)",
+    0
+   ],
+   [
+    "USp(28)",
+    "SO(30)",
+    "USp(28)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(28)",
+    "end_vertex": "SU(28)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 3820,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(28)",
+    "end_vertex": "USp(28)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(28)",
+    "end_vertex": "SO(30)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 360,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(30)",
+    "end_vertex": "USp(28)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1864,
+     "D": 29,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "29": {
+  "trunk_vertex_types": [
+   [
+    "SU(29)",
+    "SU(29)",
+    "SU(29)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(29)",
+    "end_vertex": "SU(29)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 4668,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "30": {
+  "trunk_vertex_types": [
+   [
+    "SU(30)",
+    "SU(30)",
+    "SU(30)",
+    0
+   ],
+   [
+    "SU(30)",
+    "SU(30)",
+    "USp(30)",
+    0
+   ],
+   [
+    "USp(30)",
+    "SU(30)",
+    "USp(30)",
+    0
+   ],
+   [
+    "SO(32)",
+    "USp(30)",
+    "SO(32)",
+    0
+   ],
+   [
+    "USp(30)",
+    "SO(32)",
+    "USp(30)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(30)",
+    "end_vertex": "SU(30)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 5721,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(30)",
+    "end_vertex": "USp(30)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(30)",
+    "end_vertex": "SO(32)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 510,
+     "D": 8,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(32)",
+    "end_vertex": "USp(30)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2587,
+     "D": 30,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "31": {
+  "trunk_vertex_types": [
+   [
+    "SU(31)",
+    "SU(31)",
+    "SU(31)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(31)",
+    "end_vertex": "SU(31)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 6960,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "32": {
+  "trunk_vertex_types": [
+   [
+    "SU(32)",
+    "SU(32)",
+    "SU(32)",
+    0
+   ],
+   [
+    "SU(32)",
+    "SU(32)",
+    "USp(32)",
+    0
+   ],
+   [
+    "USp(32)",
+    "SU(32)",
+    "USp(32)",
+    0
+   ],
+   [
+    "SO(34)",
+    "USp(32)",
+    "SO(34)",
+    0
+   ],
+   [
+    "USp(32)",
+    "SO(34)",
+    "USp(32)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(32)",
+    "end_vertex": "SU(32)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 8482,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(32)",
+    "end_vertex": "USp(32)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(32)",
+    "end_vertex": "SO(34)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 676,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(34)",
+    "end_vertex": "USp(32)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 3583,
+     "D": 37,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "33": {
+  "trunk_vertex_types": [
+   [
+    "SU(33)",
+    "SU(33)",
+    "SU(33)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(33)",
+    "end_vertex": "SU(33)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 10277,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "34": {
+  "trunk_vertex_types": [
+   [
+    "SU(34)",
+    "SU(34)",
+    "SU(34)",
+    0
+   ],
+   [
+    "SU(34)",
+    "SU(34)",
+    "USp(34)",
+    0
+   ],
+   [
+    "USp(34)",
+    "SU(34)",
+    "USp(34)",
+    0
+   ],
+   [
+    "SO(36)",
+    "USp(34)",
+    "SO(36)",
+    0
+   ],
+   [
+    "USp(34)",
+    "SO(36)",
+    "USp(34)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(34)",
+    "end_vertex": "SU(34)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 12460,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(34)",
+    "end_vertex": "USp(34)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(34)",
+    "end_vertex": "SO(36)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 938,
+     "D": 9,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(36)",
+    "end_vertex": "USp(34)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 4912,
+     "D": 38,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "35": {
+  "trunk_vertex_types": [
+   [
+    "SU(35)",
+    "SU(35)",
+    "SU(35)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(35)",
+    "end_vertex": "SU(35)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 15034,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "36": {
+  "trunk_vertex_types": [
+   [
+    "SU(36)",
+    "SU(36)",
+    "SU(36)",
+    0
+   ],
+   [
+    "SU(36)",
+    "SU(36)",
+    "USp(36)",
+    0
+   ],
+   [
+    "USp(36)",
+    "SU(36)",
+    "USp(36)",
+    0
+   ],
+   [
+    "SO(38)",
+    "USp(36)",
+    "SO(38)",
+    0
+   ],
+   [
+    "USp(36)",
+    "SO(38)",
+    "USp(36)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(36)",
+    "end_vertex": "SU(36)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 18145,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(36)",
+    "end_vertex": "USp(36)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(36)",
+    "end_vertex": "SO(38)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1240,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(38)",
+    "end_vertex": "USp(36)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 6718,
+     "D": 46,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "37": {
+  "trunk_vertex_types": [
+   [
+    "SU(37)",
+    "SU(37)",
+    "SU(37)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(37)",
+    "end_vertex": "SU(37)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 21806,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "38": {
+  "trunk_vertex_types": [
+   [
+    "SU(38)",
+    "SU(38)",
+    "SU(38)",
+    0
+   ],
+   [
+    "SU(38)",
+    "SU(38)",
+    "USp(38)",
+    0
+   ],
+   [
+    "USp(38)",
+    "SU(38)",
+    "USp(38)",
+    0
+   ],
+   [
+    "SO(40)",
+    "USp(38)",
+    "SO(40)",
+    0
+   ],
+   [
+    "USp(38)",
+    "SO(40)",
+    "USp(38)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(38)",
+    "end_vertex": "SU(38)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 26202,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(38)",
+    "end_vertex": "USp(38)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(38)",
+    "end_vertex": "SO(40)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1688,
+     "D": 10,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(40)",
+    "end_vertex": "USp(38)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 9112,
+     "D": 47,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "39": {
+  "trunk_vertex_types": [
+   [
+    "SU(39)",
+    "SU(39)",
+    "SU(39)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(39)",
+    "end_vertex": "SU(39)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 31373,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "40": {
+  "trunk_vertex_types": [
+   [
+    "SU(40)",
+    "SU(40)",
+    "SU(40)",
+    0
+   ],
+   [
+    "SU(40)",
+    "SU(40)",
+    "USp(40)",
+    0
+   ],
+   [
+    "USp(40)",
+    "SU(40)",
+    "USp(40)",
+    0
+   ],
+   [
+    "SO(42)",
+    "USp(40)",
+    "SO(42)",
+    0
+   ],
+   [
+    "USp(40)",
+    "SO(42)",
+    "USp(40)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(40)",
+    "end_vertex": "SU(40)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 37545,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(40)",
+    "end_vertex": "USp(40)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(40)",
+    "end_vertex": "SO(42)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2222,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(42)",
+    "end_vertex": "USp(40)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 12314,
+     "D": 56,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "41": {
+  "trunk_vertex_types": [
+   [
+    "SU(41)",
+    "SU(41)",
+    "SU(41)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(41)",
+    "end_vertex": "SU(41)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 44791,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "42": {
+  "trunk_vertex_types": [
+   [
+    "SU(42)",
+    "SU(42)",
+    "SU(42)",
+    0
+   ],
+   [
+    "SU(42)",
+    "SU(42)",
+    "USp(42)",
+    0
+   ],
+   [
+    "USp(42)",
+    "SU(42)",
+    "USp(42)",
+    0
+   ],
+   [
+    "SO(44)",
+    "USp(42)",
+    "SO(44)",
+    0
+   ],
+   [
+    "USp(42)",
+    "SO(44)",
+    "USp(42)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(42)",
+    "end_vertex": "SU(42)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 53402,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(42)",
+    "end_vertex": "USp(42)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(42)",
+    "end_vertex": "SO(44)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2977,
+     "D": 11,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(44)",
+    "end_vertex": "USp(42)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 16529,
+     "D": 57,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "43": {
+  "trunk_vertex_types": [
+   [
+    "SU(43)",
+    "SU(43)",
+    "SU(43)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(43)",
+    "end_vertex": "SU(43)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 63490,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "44": {
+  "trunk_vertex_types": [
+   [
+    "SU(44)",
+    "SU(44)",
+    "SU(44)",
+    0
+   ],
+   [
+    "SU(44)",
+    "SU(44)",
+    "USp(44)",
+    0
+   ],
+   [
+    "USp(44)",
+    "SU(44)",
+    "USp(44)",
+    0
+   ],
+   [
+    "SO(46)",
+    "USp(44)",
+    "SO(46)",
+    0
+   ],
+   [
+    "USp(44)",
+    "SO(46)",
+    "USp(44)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(44)",
+    "end_vertex": "SU(44)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 75425,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(44)",
+    "end_vertex": "USp(44)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(44)",
+    "end_vertex": "SO(46)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 3896,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(46)",
+    "end_vertex": "USp(44)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 22100,
+     "D": 67,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "45": {
+  "trunk_vertex_types": [
+   [
+    "SU(45)",
+    "SU(45)",
+    "SU(45)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(45)",
+    "end_vertex": "SU(45)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 89385,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "46": {
+  "trunk_vertex_types": [
+   [
+    "SU(46)",
+    "SU(46)",
+    "SU(46)",
+    0
+   ],
+   [
+    "SU(46)",
+    "SU(46)",
+    "USp(46)",
+    0
+   ],
+   [
+    "USp(46)",
+    "SU(46)",
+    "USp(46)",
+    0
+   ],
+   [
+    "SO(48)",
+    "USp(46)",
+    "SO(48)",
+    0
+   ],
+   [
+    "USp(46)",
+    "SO(48)",
+    "USp(46)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(46)",
+    "end_vertex": "SU(46)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 105831,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(46)",
+    "end_vertex": "USp(46)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(46)",
+    "end_vertex": "SO(48)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 5157,
+     "D": 12,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(48)",
+    "end_vertex": "USp(46)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 29371,
+     "D": 68,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "47": {
+  "trunk_vertex_types": [
+   [
+    "SU(47)",
+    "SU(47)",
+    "SU(47)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(47)",
+    "end_vertex": "SU(47)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 125028,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "48": {
+  "trunk_vertex_types": [
+   [
+    "SU(48)",
+    "SU(48)",
+    "SU(48)",
+    0
+   ],
+   [
+    "SU(48)",
+    "SU(48)",
+    "USp(48)",
+    0
+   ],
+   [
+    "USp(48)",
+    "SU(48)",
+    "USp(48)",
+    0
+   ],
+   [
+    "SO(50)",
+    "USp(48)",
+    "SO(50)",
+    0
+   ],
+   [
+    "USp(48)",
+    "SO(50)",
+    "USp(48)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(48)",
+    "end_vertex": "SU(48)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 147570,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(48)",
+    "end_vertex": "USp(48)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(48)",
+    "end_vertex": "SO(50)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 6700,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(50)",
+    "end_vertex": "USp(48)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 38888,
+     "D": 79,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "49": {
+  "trunk_vertex_types": [
+   [
+    "SU(49)",
+    "SU(49)",
+    "SU(49)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(49)",
+    "end_vertex": "SU(49)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 173823,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "50": {
+  "trunk_vertex_types": [
+   [
+    "SU(50)",
+    "SU(50)",
+    "SU(50)",
+    0
+   ],
+   [
+    "SU(50)",
+    "SU(50)",
+    "USp(50)",
+    0
+   ],
+   [
+    "USp(50)",
+    "SU(50)",
+    "USp(50)",
+    0
+   ],
+   [
+    "SO(52)",
+    "USp(50)",
+    "SO(52)",
+    0
+   ],
+   [
+    "USp(50)",
+    "SO(52)",
+    "USp(50)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(50)",
+    "end_vertex": "SU(50)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 204548,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(50)",
+    "end_vertex": "USp(50)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(50)",
+    "end_vertex": "SO(52)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 8773,
+     "D": 13,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(52)",
+    "end_vertex": "USp(50)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 51212,
+     "D": 80,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "51": {
+  "trunk_vertex_types": [
+   [
+    "SU(51)",
+    "SU(51)",
+    "SU(51)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(51)",
+    "end_vertex": "SU(51)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 240266,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "52": {
+  "trunk_vertex_types": [
+   [
+    "SU(52)",
+    "SU(52)",
+    "SU(52)",
+    0
+   ],
+   [
+    "SU(52)",
+    "SU(52)",
+    "USp(52)",
+    0
+   ],
+   [
+    "USp(52)",
+    "SU(52)",
+    "USp(52)",
+    0
+   ],
+   [
+    "SO(54)",
+    "USp(52)",
+    "SO(54)",
+    0
+   ],
+   [
+    "USp(52)",
+    "SO(54)",
+    "USp(52)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(52)",
+    "end_vertex": "SU(52)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 281937,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(52)",
+    "end_vertex": "USp(52)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(52)",
+    "end_vertex": "SO(54)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 11326,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(54)",
+    "end_vertex": "USp(52)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 67191,
+     "D": 92,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "53": {
+  "trunk_vertex_types": [
+   [
+    "SU(53)",
+    "SU(53)",
+    "SU(53)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(53)",
+    "end_vertex": "SU(53)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 330280,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "54": {
+  "trunk_vertex_types": [
+   [
+    "SU(54)",
+    "SU(54)",
+    "SU(54)",
+    0
+   ],
+   [
+    "SU(54)",
+    "SU(54)",
+    "USp(54)",
+    0
+   ],
+   [
+    "USp(54)",
+    "SU(54)",
+    "USp(54)",
+    0
+   ],
+   [
+    "SO(56)",
+    "USp(54)",
+    "SO(56)",
+    0
+   ],
+   [
+    "USp(54)",
+    "SO(56)",
+    "USp(54)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(54)",
+    "end_vertex": "SU(54)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 386530,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(54)",
+    "end_vertex": "USp(54)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(54)",
+    "end_vertex": "SO(56)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 14687,
+     "D": 14,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(56)",
+    "end_vertex": "USp(54)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 87742,
+     "D": 93,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "55": {
+  "trunk_vertex_types": [
+   [
+    "SU(55)",
+    "SU(55)",
+    "SU(55)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(55)",
+    "end_vertex": "SU(55)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 451652,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "56": {
+  "trunk_vertex_types": [
+   [
+    "SU(56)",
+    "SU(56)",
+    "SU(56)",
+    0
+   ],
+   [
+    "SU(56)",
+    "SU(56)",
+    "USp(56)",
+    0
+   ],
+   [
+    "USp(56)",
+    "SU(56)",
+    "USp(56)",
+    0
+   ],
+   [
+    "SO(58)",
+    "USp(56)",
+    "SO(58)",
+    0
+   ],
+   [
+    "USp(56)",
+    "SO(58)",
+    "USp(56)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(56)",
+    "end_vertex": "SU(56)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 527226,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(56)",
+    "end_vertex": "USp(56)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(56)",
+    "end_vertex": "SO(58)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 18837,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(58)",
+    "end_vertex": "USp(56)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 114168,
+     "D": 106,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "57": {
+  "trunk_vertex_types": [
+   [
+    "SU(57)",
+    "SU(57)",
+    "SU(57)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(57)",
+    "end_vertex": "SU(57)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 614558,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "58": {
+  "trunk_vertex_types": [
+   [
+    "SU(58)",
+    "SU(58)",
+    "SU(58)",
+    0
+   ],
+   [
+    "SU(58)",
+    "SU(58)",
+    "USp(58)",
+    0
+   ],
+   [
+    "USp(58)",
+    "SU(58)",
+    "USp(58)",
+    0
+   ],
+   [
+    "SO(60)",
+    "USp(58)",
+    "SO(60)",
+    0
+   ],
+   [
+    "USp(58)",
+    "SO(60)",
+    "USp(58)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(58)",
+    "end_vertex": "SU(58)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 715652,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(58)",
+    "end_vertex": "USp(58)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(58)",
+    "end_vertex": "SO(60)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 24224,
+     "D": 15,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(60)",
+    "end_vertex": "USp(58)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 147920,
+     "D": 107,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "59": {
+  "trunk_vertex_types": [
+   [
+    "SU(59)",
+    "SU(59)",
+    "SU(59)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(59)",
+    "end_vertex": "SU(59)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 832253,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "60": {
+  "trunk_vertex_types": [
+   [
+    "SU(60)",
+    "SU(60)",
+    "SU(60)",
+    0
+   ],
+   [
+    "SU(60)",
+    "SU(60)",
+    "USp(60)",
+    0
+   ],
+   [
+    "USp(60)",
+    "SU(60)",
+    "USp(60)",
+    0
+   ],
+   [
+    "SO(62)",
+    "USp(60)",
+    "SO(62)",
+    0
+   ],
+   [
+    "USp(60)",
+    "SO(62)",
+    "USp(60)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(60)",
+    "end_vertex": "SU(60)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 966929,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(60)",
+    "end_vertex": "USp(60)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(60)",
+    "end_vertex": "SO(62)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 30875,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(62)",
+    "end_vertex": "USp(60)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 191006,
+     "D": 121,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "61": {
+  "trunk_vertex_types": [
+   [
+    "SU(61)",
+    "SU(61)",
+    "SU(61)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(61)",
+    "end_vertex": "SU(61)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1121968,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "62": {
+  "trunk_vertex_types": [
+   [
+    "SU(62)",
+    "SU(62)",
+    "SU(62)",
+    0
+   ],
+   [
+    "SU(62)",
+    "SU(62)",
+    "USp(62)",
+    0
+   ],
+   [
+    "USp(62)",
+    "SU(62)",
+    "USp(62)",
+    0
+   ],
+   [
+    "SO(64)",
+    "USp(62)",
+    "SO(64)",
+    0
+   ],
+   [
+    "USp(62)",
+    "SO(64)",
+    "USp(62)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(62)",
+    "end_vertex": "SU(62)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1300649,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(62)",
+    "end_vertex": "USp(62)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(62)",
+    "end_vertex": "SO(64)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 39408,
+     "D": 16,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(64)",
+    "end_vertex": "USp(62)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 245690,
+     "D": 122,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "63": {
+  "trunk_vertex_types": [
+   [
+    "SU(63)",
+    "SU(63)",
+    "SU(63)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(63)",
+    "end_vertex": "SU(63)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1505993,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "64": {
+  "trunk_vertex_types": [
+   [
+    "SU(64)",
+    "SU(64)",
+    "SU(64)",
+    0
+   ],
+   [
+    "SU(64)",
+    "SU(64)",
+    "USp(64)",
+    0
+   ],
+   [
+    "USp(64)",
+    "SU(64)",
+    "USp(64)",
+    0
+   ],
+   [
+    "SO(66)",
+    "USp(64)",
+    "SO(66)",
+    0
+   ],
+   [
+    "USp(64)",
+    "SO(66)",
+    "USp(64)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(64)",
+    "end_vertex": "SU(64)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1742155,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(64)",
+    "end_vertex": "USp(64)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(64)",
+    "end_vertex": "SO(66)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 49931,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(66)",
+    "end_vertex": "USp(64)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 315024,
+     "D": 137,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "65": {
+  "trunk_vertex_types": [
+   [
+    "SU(65)",
+    "SU(65)",
+    "SU(65)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(65)",
+    "end_vertex": "SU(65)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2013084,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "66": {
+  "trunk_vertex_types": [
+   [
+    "SU(66)",
+    "SU(66)",
+    "SU(66)",
+    0
+   ],
+   [
+    "SU(66)",
+    "SU(66)",
+    "USp(66)",
+    0
+   ],
+   [
+    "USp(66)",
+    "SU(66)",
+    "USp(66)",
+    0
+   ],
+   [
+    "SO(68)",
+    "USp(66)",
+    "SO(68)",
+    0
+   ],
+   [
+    "USp(66)",
+    "SO(68)",
+    "USp(66)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(66)",
+    "end_vertex": "SU(66)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2324078,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(66)",
+    "end_vertex": "USp(66)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(66)",
+    "end_vertex": "SO(68)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 63295,
+     "D": 17,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(68)",
+    "end_vertex": "USp(66)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 402508,
+     "D": 138,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "67": {
+  "trunk_vertex_types": [
+   [
+    "SU(67)",
+    "SU(67)",
+    "SU(67)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(67)",
+    "end_vertex": "SU(67)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 2680248,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "68": {
+  "trunk_vertex_types": [
+   [
+    "SU(68)",
+    "SU(68)",
+    "SU(68)",
+    0
+   ],
+   [
+    "SU(68)",
+    "SU(68)",
+    "USp(68)",
+    0
+   ],
+   [
+    "USp(68)",
+    "SU(68)",
+    "USp(68)",
+    0
+   ],
+   [
+    "SO(70)",
+    "USp(68)",
+    "SO(70)",
+    0
+   ],
+   [
+    "USp(68)",
+    "SO(70)",
+    "USp(68)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(68)",
+    "end_vertex": "SU(68)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 3088327,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(68)",
+    "end_vertex": "USp(68)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(68)",
+    "end_vertex": "SO(70)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 79752,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(70)",
+    "end_vertex": "USp(68)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 512746,
+     "D": 154,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "69": {
+  "trunk_vertex_types": [
+   [
+    "SU(69)",
+    "SU(69)",
+    "SU(69)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(69)",
+    "end_vertex": "SU(69)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 3554938,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "70": {
+  "trunk_vertex_types": [
+   [
+    "SU(70)",
+    "SU(70)",
+    "SU(70)",
+    0
+   ],
+   [
+    "SU(70)",
+    "SU(70)",
+    "USp(70)",
+    0
+   ],
+   [
+    "USp(70)",
+    "SU(70)",
+    "USp(70)",
+    0
+   ],
+   [
+    "SO(72)",
+    "USp(70)",
+    "SO(72)",
+    0
+   ],
+   [
+    "USp(70)",
+    "SO(72)",
+    "USp(70)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(70)",
+    "end_vertex": "SU(70)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 4088595,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(70)",
+    "end_vertex": "USp(70)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(70)",
+    "end_vertex": "SO(72)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 100474,
+     "D": 18,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(72)",
+    "end_vertex": "USp(70)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 651075,
+     "D": 155,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "71": {
+  "trunk_vertex_types": [
+   [
+    "SU(71)",
+    "SU(71)",
+    "SU(71)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(71)",
+    "end_vertex": "SU(71)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 4697833,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "72": {
+  "trunk_vertex_types": [
+   [
+    "SU(72)",
+    "SU(72)",
+    "SU(72)",
+    0
+   ],
+   [
+    "SU(72)",
+    "SU(72)",
+    "USp(72)",
+    0
+   ],
+   [
+    "USp(72)",
+    "SU(72)",
+    "USp(72)",
+    0
+   ],
+   [
+    "SO(74)",
+    "USp(72)",
+    "SO(74)",
+    0
+   ],
+   [
+    "USp(72)",
+    "SO(74)",
+    "USp(72)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(72)",
+    "end_vertex": "SU(72)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 5393446,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(72)",
+    "end_vertex": "USp(72)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(72)",
+    "end_vertex": "SO(74)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 125928,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(74)",
+    "end_vertex": "USp(72)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 824403,
+     "D": 172,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "73": {
+  "trunk_vertex_types": [
+   [
+    "SU(73)",
+    "SU(73)",
+    "SU(73)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(73)",
+    "end_vertex": "SU(73)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 6186353,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "74": {
+  "trunk_vertex_types": [
+   [
+    "SU(74)",
+    "SU(74)",
+    "SU(74)",
+    0
+   ],
+   [
+    "SU(74)",
+    "SU(74)",
+    "USp(74)",
+    0
+   ],
+   [
+    "USp(74)",
+    "SU(74)",
+    "USp(74)",
+    0
+   ],
+   [
+    "SO(76)",
+    "USp(74)",
+    "SO(76)",
+    0
+   ],
+   [
+    "USp(74)",
+    "SO(76)",
+    "USp(74)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(74)",
+    "end_vertex": "SU(74)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 7090200,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(74)",
+    "end_vertex": "USp(74)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(74)",
+    "end_vertex": "SO(76)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 157750,
+     "D": 19,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(76)",
+    "end_vertex": "USp(74)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1040775,
+     "D": 173,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "75": {
+  "trunk_vertex_types": [
+   [
+    "SU(75)",
+    "SU(75)",
+    "SU(75)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(75)",
+    "end_vertex": "SU(75)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 8118965,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "76": {
+  "trunk_vertex_types": [
+   [
+    "SU(76)",
+    "SU(76)",
+    "SU(76)",
+    0
+   ],
+   [
+    "SU(76)",
+    "SU(76)",
+    "USp(76)",
+    0
+   ],
+   [
+    "USp(76)",
+    "SU(76)",
+    "USp(76)",
+    0
+   ],
+   [
+    "SO(78)",
+    "USp(76)",
+    "SO(78)",
+    0
+   ],
+   [
+    "USp(76)",
+    "SO(78)",
+    "USp(76)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(76)",
+    "end_vertex": "SU(76)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 9289829,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(76)",
+    "end_vertex": "USp(76)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(76)",
+    "end_vertex": "SO(78)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 196739,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(78)",
+    "end_vertex": "USp(76)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1310473,
+     "D": 191,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "77": {
+  "trunk_vertex_types": [
+   [
+    "SU(77)",
+    "SU(77)",
+    "SU(77)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(77)",
+    "end_vertex": "SU(77)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 10620602,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "78": {
+  "trunk_vertex_types": [
+   [
+    "SU(78)",
+    "SU(78)",
+    "SU(78)",
+    0
+   ],
+   [
+    "SU(78)",
+    "SU(78)",
+    "USp(78)",
+    0
+   ],
+   [
+    "USp(78)",
+    "SU(78)",
+    "USp(78)",
+    0
+   ],
+   [
+    "SO(80)",
+    "USp(78)",
+    "SO(80)",
+    0
+   ],
+   [
+    "USp(78)",
+    "SO(80)",
+    "USp(78)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(78)",
+    "end_vertex": "SU(78)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 12132941,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(78)",
+    "end_vertex": "USp(78)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(78)",
+    "end_vertex": "SO(80)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 245162,
+     "D": 20,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(80)",
+    "end_vertex": "USp(78)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1645536,
+     "D": 192,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "79": {
+  "trunk_vertex_types": [
+   [
+    "SU(79)",
+    "SU(79)",
+    "SU(79)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(79)",
+    "end_vertex": "SU(79)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 13849428,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "80": {
+  "trunk_vertex_types": [
+   [
+    "SU(80)",
+    "SU(80)",
+    "SU(80)",
+    0
+   ],
+   [
+    "SU(80)",
+    "SU(80)",
+    "USp(80)",
+    0
+   ],
+   [
+    "USp(80)",
+    "SU(80)",
+    "USp(80)",
+    0
+   ],
+   [
+    "SO(82)",
+    "USp(80)",
+    "SO(82)",
+    0
+   ],
+   [
+    "USp(80)",
+    "SO(82)",
+    "USp(80)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(80)",
+    "end_vertex": "SU(80)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 15797293,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(80)",
+    "end_vertex": "USp(80)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(80)",
+    "end_vertex": "SO(82)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 304331,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(82)",
+    "end_vertex": "USp(80)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2061144,
+     "D": 211,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "81": {
+  "trunk_vertex_types": [
+   [
+    "SU(81)",
+    "SU(81)",
+    "SU(81)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(81)",
+    "end_vertex": "SU(81)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 18005145,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "82": {
+  "trunk_vertex_types": [
+   [
+    "SU(82)",
+    "SU(82)",
+    "SU(82)",
+    0
+   ],
+   [
+    "SU(82)",
+    "SU(82)",
+    "USp(82)",
+    0
+   ],
+   [
+    "USp(82)",
+    "SU(82)",
+    "USp(82)",
+    0
+   ],
+   [
+    "SO(84)",
+    "USp(82)",
+    "SO(84)",
+    0
+   ],
+   [
+    "USp(82)",
+    "SO(84)",
+    "USp(82)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(82)",
+    "end_vertex": "SU(82)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 20507113,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(82)",
+    "end_vertex": "USp(82)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(82)",
+    "end_vertex": "SO(84)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 377397,
+     "D": 21,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(84)",
+    "end_vertex": "USp(82)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2575143,
+     "D": 212,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "83": {
+  "trunk_vertex_types": [
+   [
+    "SU(83)",
+    "SU(83)",
+    "SU(83)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(83)",
+    "end_vertex": "SU(83)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 23339328,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "84": {
+  "trunk_vertex_types": [
+   [
+    "SU(84)",
+    "SU(84)",
+    "SU(84)",
+    0
+   ],
+   [
+    "SU(84)",
+    "SU(84)",
+    "USp(84)",
+    0
+   ],
+   [
+    "USp(84)",
+    "SU(84)",
+    "USp(84)",
+    0
+   ],
+   [
+    "SO(86)",
+    "USp(84)",
+    "SO(86)",
+    0
+   ],
+   [
+    "USp(84)",
+    "SO(86)",
+    "USp(84)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(84)",
+    "end_vertex": "SU(84)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 26544560,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(84)",
+    "end_vertex": "USp(84)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(84)",
+    "end_vertex": "SO(86)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 466422,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(86)",
+    "end_vertex": "USp(84)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 3209824,
+     "D": 232,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "85": {
+  "trunk_vertex_types": [
+   [
+    "SU(85)",
+    "SU(85)",
+    "SU(85)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(85)",
+    "end_vertex": "SU(85)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 30168258,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "86": {
+  "trunk_vertex_types": [
+   [
+    "SU(86)",
+    "SU(86)",
+    "SU(86)",
+    0
+   ],
+   [
+    "SU(86)",
+    "SU(86)",
+    "USp(86)",
+    0
+   ],
+   [
+    "USp(86)",
+    "SU(86)",
+    "USp(86)",
+    0
+   ],
+   [
+    "SO(88)",
+    "USp(86)",
+    "SO(88)",
+    0
+   ],
+   [
+    "USp(86)",
+    "SO(88)",
+    "USp(86)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(86)",
+    "end_vertex": "SU(86)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 34263905,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(86)",
+    "end_vertex": "USp(86)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(86)",
+    "end_vertex": "SO(88)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 575794,
+     "D": 22,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(88)",
+    "end_vertex": "USp(86)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 3991423,
+     "D": 233,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "87": {
+  "trunk_vertex_types": [
+   [
+    "SU(87)",
+    "SU(87)",
+    "SU(87)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(87)",
+    "end_vertex": "SU(87)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 38888617,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "88": {
+  "trunk_vertex_types": [
+   [
+    "SU(88)",
+    "SU(88)",
+    "SU(88)",
+    0
+   ],
+   [
+    "SU(88)",
+    "SU(88)",
+    "USp(88)",
+    0
+   ],
+   [
+    "USp(88)",
+    "SU(88)",
+    "USp(88)",
+    0
+   ],
+   [
+    "SO(90)",
+    "USp(88)",
+    "SO(90)",
+    0
+   ],
+   [
+    "USp(88)",
+    "SO(90)",
+    "USp(88)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(88)",
+    "end_vertex": "SU(88)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 44109096,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(88)",
+    "end_vertex": "USp(88)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(88)",
+    "end_vertex": "SO(90)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 708670,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(90)",
+    "end_vertex": "USp(88)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 4952443,
+     "D": 254,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "89": {
+  "trunk_vertex_types": [
+   [
+    "SU(89)",
+    "SU(89)",
+    "SU(89)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(89)",
+    "end_vertex": "SU(89)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 49996913,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "90": {
+  "trunk_vertex_types": [
+   [
+    "SU(90)",
+    "SU(90)",
+    "SU(90)",
+    0
+   ],
+   [
+    "SU(90)",
+    "SU(90)",
+    "USp(90)",
+    0
+   ],
+   [
+    "USp(90)",
+    "SU(90)",
+    "USp(90)",
+    0
+   ],
+   [
+    "SO(92)",
+    "USp(90)",
+    "SO(92)",
+    0
+   ],
+   [
+    "USp(90)",
+    "SO(92)",
+    "USp(90)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(90)",
+    "end_vertex": "SU(90)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 56635205,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(90)",
+    "end_vertex": "USp(90)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(90)",
+    "end_vertex": "SO(92)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 871150,
+     "D": 23,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(92)",
+    "end_vertex": "USp(90)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 6131197,
+     "D": 255,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "91": {
+  "trunk_vertex_types": [
+   [
+    "SU(91)",
+    "SU(91)",
+    "SU(91)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(91)",
+    "end_vertex": "SU(91)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 64113392,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "92": {
+  "trunk_vertex_types": [
+   [
+    "SU(92)",
+    "SU(92)",
+    "SU(92)",
+    0
+   ],
+   [
+    "SU(92)",
+    "SU(92)",
+    "USp(92)",
+    0
+   ],
+   [
+    "USp(92)",
+    "SU(92)",
+    "USp(92)",
+    0
+   ],
+   [
+    "SO(94)",
+    "USp(92)",
+    "SO(94)",
+    0
+   ],
+   [
+    "USp(92)",
+    "SO(94)",
+    "USp(92)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(92)",
+    "end_vertex": "SU(92)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 72534885,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(92)",
+    "end_vertex": "USp(92)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(92)",
+    "end_vertex": "SO(94)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1067994,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(94)",
+    "end_vertex": "USp(92)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 7574774,
+     "D": 277,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "93": {
+  "trunk_vertex_types": [
+   [
+    "SU(93)",
+    "SU(93)",
+    "SU(93)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(93)",
+    "end_vertex": "SU(93)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 82011256,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "94": {
+  "trunk_vertex_types": [
+   [
+    "SU(94)",
+    "SU(94)",
+    "SU(94)",
+    0
+   ],
+   [
+    "SU(94)",
+    "SU(94)",
+    "USp(94)",
+    0
+   ],
+   [
+    "USp(94)",
+    "SU(94)",
+    "USp(94)",
+    0
+   ],
+   [
+    "SO(96)",
+    "USp(94)",
+    "SO(96)",
+    0
+   ],
+   [
+    "USp(94)",
+    "SO(96)",
+    "USp(94)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(94)",
+    "end_vertex": "SU(94)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 92670845,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(94)",
+    "end_vertex": "USp(94)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(94)",
+    "end_vertex": "SO(96)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1307661,
+     "D": 24,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(96)",
+    "end_vertex": "USp(94)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 9338731,
+     "D": 278,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "95": {
+  "trunk_vertex_types": [
+   [
+    "SU(95)",
+    "SU(95)",
+    "SU(95)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(95)",
+    "end_vertex": "SU(95)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 104652545,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "96": {
+  "trunk_vertex_types": [
+   [
+    "SU(96)",
+    "SU(96)",
+    "SU(96)",
+    0
+   ],
+   [
+    "SU(96)",
+    "SU(96)",
+    "USp(96)",
+    0
+   ],
+   [
+    "USp(96)",
+    "SU(96)",
+    "USp(96)",
+    0
+   ],
+   [
+    "SO(98)",
+    "USp(96)",
+    "SO(98)",
+    0
+   ],
+   [
+    "USp(96)",
+    "SO(98)",
+    "USp(96)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(96)",
+    "end_vertex": "SU(96)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 118115477,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(96)",
+    "end_vertex": "USp(96)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(96)",
+    "end_vertex": "SO(98)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1597195,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(98)",
+    "end_vertex": "USp(96)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 11490913,
+     "D": 301,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "97": {
+  "trunk_vertex_types": [
+   [
+    "SU(97)",
+    "SU(97)",
+    "SU(97)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(97)",
+    "end_vertex": "SU(97)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 133232104,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "98": {
+  "trunk_vertex_types": [
+   [
+    "SU(98)",
+    "SU(98)",
+    "SU(98)",
+    0
+   ],
+   [
+    "SU(98)",
+    "SU(98)",
+    "USp(98)",
+    0
+   ],
+   [
+    "USp(98)",
+    "SU(98)",
+    "USp(98)",
+    0
+   ],
+   [
+    "SO(100)",
+    "USp(98)",
+    "SO(100)",
+    0
+   ],
+   [
+    "USp(98)",
+    "SO(100)",
+    "USp(98)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(98)",
+    "end_vertex": "SU(98)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 150199358,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(98)",
+    "end_vertex": "USp(98)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(98)",
+    "end_vertex": "SO(100)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 1948339,
+     "D": 25,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(100)",
+    "end_vertex": "USp(98)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 14111341,
+     "D": 302,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "99": {
+  "trunk_vertex_types": [
+   [
+    "SU(99)",
+    "SU(99)",
+    "SU(99)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(99)",
+    "end_vertex": "SU(99)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 169231098,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ },
+ "100": {
+  "trunk_vertex_types": [
+   [
+    "SU(100)",
+    "SU(100)",
+    "SU(100)",
+    0
+   ],
+   [
+    "SU(100)",
+    "SU(100)",
+    "USp(100)",
+    0
+   ],
+   [
+    "USp(100)",
+    "SU(100)",
+    "USp(100)",
+    0
+   ],
+   [
+    "SO(102)",
+    "USp(100)",
+    "SO(102)",
+    0
+   ],
+   [
+    "USp(100)",
+    "SO(102)",
+    "USp(100)",
+    0
+   ]
+  ],
+  "ends": [
+   {
+    "trunk_vertex": "SU(100)",
+    "end_vertex": "SU(100)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 190570564,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SU(100)",
+    "end_vertex": "USp(100)",
+    "edge_irreps": [
+     "F",
+     "F"
+    ],
+    "half": false,
+    "counts": {
+     "A": 1,
+     "D": 0,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "USp(100)",
+    "end_vertex": "SO(102)",
+    "edge_irreps": [
+     "F",
+     "V"
+    ],
+    "half": true,
+    "counts": {
+     "A": 2371379,
+     "D": 1,
+     "X": 0
+    },
+    "exotic": []
+   },
+   {
+    "trunk_vertex": "SO(102)",
+    "end_vertex": "USp(100)",
+    "edge_irreps": [
+     "V",
+     "F"
+    ],
+    "half": true,
+    "counts": {
+     "A": 17297205,
+     "D": 326,
+     "X": 0
+    },
+    "exotic": []
+   }
+  ],
+  "exotic_ends_total": 0
+ }
+}

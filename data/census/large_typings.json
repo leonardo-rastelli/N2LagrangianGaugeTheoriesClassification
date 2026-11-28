@@ -1,0 +1,5797 @@
+[
+ {
+  "n": 1,
+  "edges": [],
+  "typing": [
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200
+  ]
+ },
+ {
+  "n": 1,
+  "edges": [],
+  "typing": [
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200
+  ]
+ },
+ {
+  "n": 1,
+  "edges": [],
+  "typing": [
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 2,
+  "edges": [
+   [
+    1,
+    0
+   ]
+  ],
+  "typing": [
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   200,
+   202
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   200,
+   202
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 3,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   202,
+   200,
+   204
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   204,
+   204,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   202,
+   204,
+   204,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   202,
+   200,
+   204
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   302,
+   402,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   299,
+   398,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   302,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   400,
+   200,
+   202
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   266,
+   332,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   334,
+   268,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   299,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   402,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   268,
+   334,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   332,
+   266,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   200,
+   200,
+   396
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   200,
+   396,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   396,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   202,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   200,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   200,
+   200,
+   202
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 4,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   302,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   202,
+   200,
+   206,
+   206
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   592,
+   396,
+   200,
+   788,
+   394
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   206,
+   206,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   206,
+   206,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   202,
+   200,
+   206,
+   206
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SO",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "USp",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   592,
+   788,
+   394,
+   396,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "SU",
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   398,
+   200,
+   398,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   350,
+   200,
+   250,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   250,
+   200,
+   350,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SU",
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   596,
+   398,
+   200,
+   398,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   350,
+   200,
+   250,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   596,
+   398,
+   200,
+   398,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   250,
+   200,
+   350,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   334,
+   267,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   396,
+   394,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SU",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   400,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   334,
+   268,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SU",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   336,
+   268,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "USp",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 5,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "SO",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   204,
+   202,
+   200,
+   208,
+   208
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   206,
+   208,
+   208,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   204,
+   206,
+   208,
+   208,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   204,
+   202,
+   200,
+   208,
+   208
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   404,
+   406,
+   204,
+   400,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   280,
+   320,
+   360,
+   200,
+   240,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   320,
+   280,
+   240,
+   200,
+   360,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   404,
+   402,
+   400,
+   200,
+   406,
+   204
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   280,
+   320,
+   360,
+   200,
+   240,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   320,
+   280,
+   240,
+   200,
+   360,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   350,
+   200,
+   200,
+   250,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   396,
+   398,
+   200,
+   200,
+   394,
+   392
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   404,
+   202,
+   202,
+   400,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   302,
+   352,
+   200,
+   200,
+   252,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   404,
+   402,
+   200,
+   200,
+   406,
+   204
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   350,
+   200,
+   200,
+   250,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   400,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   402,
+   404,
+   202,
+   202,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   404,
+   402,
+   200,
+   200,
+   202,
+   202
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   300,
+   200,
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   300,
+   200,
+   300,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 6,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   404,
+   302,
+   200,
+   302,
+   200,
+   202
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   204,
+   202,
+   200,
+   208,
+   210,
+   210
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   208,
+   210,
+   210,
+   204,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   208,
+   210,
+   210,
+   204,
+   202,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   206,
+   204,
+   202,
+   200,
+   208,
+   210,
+   210
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   301,
+   334,
+   367,
+   200,
+   268,
+   234,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   301,
+   268,
+   234,
+   200,
+   334,
+   367,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   398,
+   398,
+   398,
+   200,
+   398,
+   398,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   333,
+   366,
+   200,
+   267,
+   234,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   300,
+   267,
+   234,
+   200,
+   333,
+   366,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   320,
+   280,
+   240,
+   200,
+   360,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SO",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "USp",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   396,
+   394,
+   392,
+   390,
+   398,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SU",
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   322,
+   282,
+   241,
+   200,
+   362,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SU",
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   400,
+   400,
+   200,
+   400,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   320,
+   280,
+   240,
+   200,
+   360,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   500,
+   400,
+   300,
+   200,
+   350,
+   200,
+   250
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   500,
+   400,
+   300,
+   200,
+   350,
+   200,
+   250
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "finite",
+  "large_labels_exist": true,
+  "example_labels": [
+   506,
+   404,
+   302,
+   200,
+   353,
+   200,
+   253
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   400,
+   200,
+   200,
+   400,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "SO",
+   "USp",
+   "SO",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": false,
+  "example_labels": null
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "USp",
+   "SO",
+   "USp",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   400,
+   400,
+   200,
+   200,
+   400,
+   200,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU",
+   "SU"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   600,
+   400,
+   200,
+   400,
+   200,
+   400,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   600,
+   400,
+   200,
+   400,
+   200,
+   400,
+   200
+  ]
+ },
+ {
+  "n": 7,
+  "edges": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "typing": [
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp",
+   "SO",
+   "USp"
+  ],
+  "cartan_type": "affine",
+  "large_labels_exist": true,
+  "example_labels": [
+   604,
+   402,
+   200,
+   402,
+   200,
+   402,
+   200
+  ]
+ }
+]

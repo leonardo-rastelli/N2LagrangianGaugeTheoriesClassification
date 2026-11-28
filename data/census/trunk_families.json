@@ -1,0 +1,388 @@
+{
+ "plateau_label": 6,
+ "trunk": "SO(8) - USp(6) alternating, half-bifundamentals, exactly balanced",
+ "trunk_vertex_types": [
+  [
+   "SU(6)",
+   "SU(6)",
+   "SU(6)",
+   0
+  ],
+  [
+   "SU(6)",
+   "SU(6)",
+   "USp(6)",
+   0
+  ],
+  [
+   "USp(6)",
+   "SU(6)",
+   "USp(6)",
+   0
+  ],
+  [
+   "SO(8)",
+   "USp(6)",
+   "SO(8)",
+   0
+  ],
+  [
+   "USp(6)",
+   "SO(8)",
+   "USp(6)",
+   0
+  ]
+ ],
+ "ends": {
+  "SU(6) end vertex at a SU(6) trunk vertex": [
+   {
+    "class": "A",
+    "end": "SU(6)+12"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)+2[SU(3)+2]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)+8]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[SU(4)+2[SU(2)+2]]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[SU(4)+2[SU(2)]]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[SU(4)+6]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[SU(4)[SU(3)+4]]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[SU(4)[SU(3)[SU(2)+2]]]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+2[SU(5)[USp(4)+2]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+4[SU(4)+4]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+4[SU(4)[SU(2)+2]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+4[SU(4)[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+4[USp(4)]"
+   },
+   {
+    "class": "A",
+    "end": "SU(6)+6[SU(3)]"
+   },
+   {
+    "class": "D",
+    "end": "SU(6)[SU(3),SU(3)]"
+   }
+  ],
+  "USp(6) end vertex at a SU(6) trunk vertex": [
+   {
+    "class": "A",
+    "end": "USp(6)+4"
+   }
+  ],
+  "SO(8) end vertex at a USp(6) trunk vertex": [
+   {
+    "class": "A",
+    "end": "SO(8)+12"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+4[USp(4)+4]"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+4[USp(4)[SO(4)]]"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+4[USp(4)[SU(2)+3]]"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+4[USp(4)[SU(2)[SU(2){adj}]]]"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+4[USp(4)[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "SO(8)+8[SU(2)]"
+   },
+   {
+    "class": "D",
+    "end": "SO(8)+4[SU(2),SU(2)]"
+   },
+   {
+    "class": "D",
+    "end": "SO(8)[SU(2),USp(4)+4]"
+   },
+   {
+    "class": "X",
+    "end": "SO(8)[SU(2),SU(2),SU(2)]"
+   },
+   {
+    "class": "X",
+    "end": "SO(8)[SU(2),USp(4)[SO(4)]]"
+   },
+   {
+    "class": "X",
+    "end": "SO(8)[SU(2),USp(4)[SU(2)+3]]"
+   },
+   {
+    "class": "X",
+    "end": "SO(8)[SU(2),USp(4)[SU(2)[SU(2){adj}]]]"
+   },
+   {
+    "class": "X",
+    "end": "SO(8)[SU(2),USp(4)[SU(2)]]"
+   }
+  ],
+  "USp(6) end vertex at a SO(8) trunk vertex": [
+   {
+    "class": "A",
+    "end": "USp(6)+1[G2{7}+4]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[G2{7}[SU(2)+1]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)+4[SU(2)+1]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)+4[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)+8]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+1[SO(4)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+1[SU(2)+3]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+1[SU(2)[SU(2){adj}]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+1[SU(2)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+4]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)+5]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[SO(4)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[SU(2)+3]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[SU(2)[SU(2){adj}]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[SU(2)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[USp(4){L2}+4]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[USp(4){L2}[SO(4)]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[USp(4){L2}[SU(2)+3]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[USp(4){L2}[SU(2)[SU(2){adj}]]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+1[SO(7)[USp(4)[USp(4){L2}[SU(2)]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+2[SU(3)]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+2[SU(4){L2}+4]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+2[SU(4){L2}[SU(2)+2]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+2[SU(4){L2}[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+3[USp(4){L2}]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)+8"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}+4[SU(2)+1]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}+4[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}+8]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+1[SO(4)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+1[SU(2)+3]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+1[SU(2)[SU(2){adj}]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+1[SU(2)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+4]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)+5]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[SO(4)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[SU(2)+3]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[SU(2)[SU(2){adj}]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[SU(2)]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[USp(4){L2}+4]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[USp(4){L2}[SO(4)]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[USp(4){L2}[SU(2)+3]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[USp(4){L2}[SU(2)[SU(2){adj}]]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SO(7){S}[USp(4)[USp(4){L2}[SU(2)]]]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SU(4)+4]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SU(4)[SU(2)+2]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[SU(4)[SU(2)]]"
+   },
+   {
+    "class": "A",
+    "end": "USp(6)[USp(4)]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)+1[SO(7)[SU(2)+1,SU(2)+1]]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)+1[SO(7)[SU(2),SU(2)+1]]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)+1[SO(7)[SU(2),SU(2)]]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)[SO(7){S}[SU(2)+1,SU(2)+1]]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)[SO(7){S}[SU(2),SU(2)+1]]"
+   },
+   {
+    "class": "D",
+    "end": "USp(6)[SO(7){S}[SU(2),SU(2)]]"
+   }
+  ]
+ },
+ "exotic_family_count": {
+  "exotic_SO8_ends": 5,
+  "all_SO8_ends": 14,
+  "USp6_ends": 54,
+  "families (unordered end pairs with >= 1 exotic end)": 330
+ }
+}
